@@ -13,7 +13,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="PopupMenu" type="MarginContainer" parent="." unique_id=1306787920 node_paths=PackedStringArray("menu_screen", "open_menu_screen", "fast_travel_screen", "evidence_screen", "settings_menu", "evidence_page_0", "page0texture", "page0text")]
+[node name="PopupMenu" type="MarginContainer" parent="." unique_id=1306787920 node_paths=PackedStringArray("menu_screen", "open_menu_screen", "fast_travel_screen", "evidence_screen", "settings_menu", "mute_button", "evidence_page_0", "page0texture", "page0text")]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -26,6 +26,7 @@ open_menu_screen = NodePath("BaseMenuButtonContainer")
 fast_travel_screen = NodePath("FastTravelContainer")
 evidence_screen = NodePath("EvidenceMenuAndButtonsContainer")
 settings_menu = NodePath("SettingsMenuContainer")
+mute_button = NodePath("SettingsMenuContainer/SettingsMenu/SettingsAndToggle/NinePatchRect/MarginContainer/VBoxContainer/HBoxContainer/MuteButton")
 evidence_page_0 = NodePath("EvidenceMenuAndButtonsContainer/EvidenceMenuContainer/EvidencePage0")
 page0texture = NodePath("EvidenceMenuAndButtonsContainer/EvidenceMenuContainer/EvidencePage0/Evidence0texture")
 page0text = NodePath("EvidenceMenuAndButtonsContainer/EvidenceMenuContainer/EvidencePage0/Label")
@@ -364,7 +365,8 @@ layout_mode = 2
 custom_minimum_size = Vector2(25, 25)
 layout_mode = 2
 theme_override_font_sizes/font_size = 4
-text = "Mute"
+text = "Toggle
+Music"
 
 [node name="SettingsMenuSeperator" type="Control" parent="PopupMenu/SettingsMenuContainer" unique_id=1152439167]
 layout_mode = 2

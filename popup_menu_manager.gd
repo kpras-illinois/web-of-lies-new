@@ -5,6 +5,7 @@ extends MarginContainer
 @export var fast_travel_screen: MarginContainer
 @export var evidence_screen: HBoxContainer
 @export var settings_menu: VBoxContainer
+@export var mute_button: Button
 # probably temporary code down here? Idk this feels like poor programming lmao
 @export var evidence_page_0: NinePatchRect
 @export var evidence_page_1: NinePatchRect
@@ -21,6 +22,10 @@ var maxEvidencePage: int = inventory.get_evidence_count()
 # boolean to unlock morgue as teleportable location
 # currently has no way to be true
 var morgueUnlocked: bool = true
+
+func _ready() -> void:
+	if mute_button.toggle_mode:
+		mute_button.set_pressed_no_signal(BackgroundMusicManager.is_muted)
 
 # decides whether to show the menu or not, by default menu is not seen
 func toggle_visibility(object):
@@ -96,4 +101,5 @@ func _on_evidence_menu_right_button_pressed() -> void:
 	_show_page(1)
 
 func _on_mute_button_pressed() -> void:
-	BackgroundMusicManager.stop_music()
+	var next_muted: bool = not BackgroundMusicManager.is_muted
+	BackgroundMusicManager.set_mute(next_muted)
