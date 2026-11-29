@@ -5,6 +5,7 @@ var entered = false
 
 func _on_body_entered(_body: PhysicsBody2D):
 	entered = true # door is being contacted
+	EnteringGlobal.spawn_point = "reception"
 	SceneTransition.transition()
 	await SceneTransition.on_transition_finished
 	entered = false

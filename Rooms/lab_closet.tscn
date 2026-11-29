@@ -49,8 +49,11 @@ remote_path = NodePath("../../PlayerCamera")
 
 [node name="UI" parent="UICanvasLayer" unique_id=1540289603 instance=ExtResource("3_kdr4t")]
 
-[node name="SpawnPoint" type="Marker2D" parent="." unique_id=1962608655]
+[node name="BaseSpawnPoint" type="Marker2D" parent="." unique_id=1962608655]
 position = Vector2(184, 163)
+
+[node name="LabSpawnPoint" type="Marker2D" parent="." unique_id=1917665874]
+position = Vector2(230, 163)
 
 [node name="LeftInvisibleWall" type="StaticBody2D" parent="." unique_id=1723271082]
 

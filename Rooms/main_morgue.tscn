@@ -2071,8 +2071,11 @@ remote_path = NodePath("../../PlayerCamera")
 position = Vector2(-101, 101)
 shape = SubResource("RectangleShape2D_08lcq")
 
-[node name="SpawnPoint" type="Marker2D" parent="." unique_id=382885589]
+[node name="ReceptionSpawnPoint" type="Marker2D" parent="." unique_id=382885589]
 position = Vector2(-62, 140)
+
+[node name="OfficeSpawnPoint" type="Marker2D" parent="." unique_id=1189972380]
+position = Vector2(460, 140)
 
 [node name="DoorToOfficeFromMainMorgue" type="Area2D" parent="." unique_id=1737970518]
 script = ExtResource("5_kxdhl")

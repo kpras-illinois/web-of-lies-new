@@ -1313,8 +1313,11 @@ shape = SubResource("RectangleShape2D_v504c")
 position = Vector2(581, 251)
 shape = SubResource("RectangleShape2D_7eu7v")
 
-[node name="SpawnPoint" type="Marker2D" parent="." unique_id=1908915392]
+[node name="BaseSpawnPoint" type="Marker2D" parent="." unique_id=1908915392]
 position = Vector2(410, 280)
+
+[node name="CorridorSpawnPoint" type="Marker2D" parent="." unique_id=2123113635]
+position = Vector2(270, 280)
 
 [connection signal="body_entered" from="TestDoorRoom1" to="TestDoorRoom1" method="_on_body_entered"]
 [connection signal="body_exited" from="TestDoorRoom1" to="TestDoorRoom1" method="_on_body_exited"]

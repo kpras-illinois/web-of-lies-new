@@ -746,8 +746,11 @@ region_rect = Rect2(296, 363, 240, 95)
 
 [node name="UI" parent="UICanvasLayer" unique_id=1540289603 instance=ExtResource("2_ucgyn")]
 
-[node name="SpawnPoint" type="Marker2D" parent="." unique_id=938572404]
-position = Vector2(118, 153)
+[node name="ClosetSpawnPoint" type="Marker2D" parent="." unique_id=1073771662]
+position = Vector2(-45, 153)
+
+[node name="BoilerSpawnPoint" type="Marker2D" parent="." unique_id=938572404]
+position = Vector2(415, 153)
 
 [node name="RightLabDesk" type="Sprite2D" parent="." unique_id=1072198441]
 position = Vector2(254, 162)

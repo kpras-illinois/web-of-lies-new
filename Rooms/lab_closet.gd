@@ -1,4 +1,7 @@
 extends Node2D
 
 func _ready():
-	$Player.position = $SpawnPoint.position
+	if EnteringGlobal.spawn_point == "lab":
+		$Player.position = $LabSpawnPoint.position
+	else:
+		$Player.position = $BaseSpawnPoint.position

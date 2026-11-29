@@ -56,7 +56,7 @@ remote_path = NodePath("../../PlayerCamera")
 [node name="UI" parent="UICanvasLayer" unique_id=1540289603 instance=ExtResource("4_rvphp")]
 
 [node name="SpawnPoint" type="Marker2D" parent="." unique_id=922549983]
-position = Vector2(200, 181)
+position = Vector2(120, 181)
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1377232558]
 

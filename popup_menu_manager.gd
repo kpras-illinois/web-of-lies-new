@@ -59,6 +59,7 @@ func _on_settings_toggle_button_pressed() -> void:
 
 # on pressing takes player to WEB's office
 func _on_travel_to_web_office_pressed() -> void:
+	EnteringGlobal.spawn_point = "ui"
 	# plays fading animation before moving
 	SceneTransition.transition()
 	await SceneTransition.on_transition_finished
@@ -73,6 +74,7 @@ func _on_travel_to_police_station_corridor_pressed() -> void:
 
 # on pressing takes player to morgue
 func _on_travel_to_morgue_pressed() -> void:
+	EnteringGlobal.spawn_point = "ui"
 	# checks if you unlocked the morgue
 	if morgueUnlocked:
 		# plays fading animation before moving
@@ -82,6 +84,7 @@ func _on_travel_to_morgue_pressed() -> void:
 
 # on pressing takes player to lab
 func _on_travel_to_lab_pressed() -> void:
+	EnteringGlobal.spawn_point = "ui"
 	# checks if you unlocked the lab
 	if labUnlocked:
 		# plays fading animation before moving

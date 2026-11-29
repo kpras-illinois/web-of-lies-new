@@ -22,9 +22,9 @@ buses/default_bus_layout="uid://df6pc2obbmflt"
 [autoload]
 
 SceneTransition="*uid://mukjggsb8fkd"
-SignalBus="*uid://c4lpeab25wdn3"
 EvidenceDatabase="*uid://ba0olunhvucm1"
 BackgroundMusicManager="*uid://dpgefrk137n7h"
+EnteringGlobal="*uid://bfjw4tvbllciy"
 
 [display]
 

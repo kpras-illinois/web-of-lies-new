@@ -2158,7 +2158,7 @@ position = Vector2(2, 115)
 shape = SubResource("RectangleShape2D_08lcq")
 
 [node name="OfficeSpawnPoint" type="Marker2D" parent="." unique_id=1359197627]
-position = Vector2(470, 144)
+position = Vector2(460, 146)
 
 [node name="ExteriorSpawnPoint" type="Marker2D" parent="." unique_id=37758118]
 position = Vector2(212, 146)
