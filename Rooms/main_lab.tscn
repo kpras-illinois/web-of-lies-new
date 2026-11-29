@@ -4,6 +4,8 @@
 [ext_resource type="Script" uid="uid://ce0wtq2sc7m25" path="res://Rooms/main_lab.gd" id="1_ucgyn"]
 [ext_resource type="PackedScene" uid="uid://bki124eqmpcqg" path="res://ui.tscn" id="2_ucgyn"]
 [ext_resource type="PackedScene" uid="uid://ckopckojylijj" path="res://player.tscn" id="3_7qq52"]
+[ext_resource type="Script" uid="uid://ckoxs5f130d7i" path="res://Rooms/left_lab_door.gd" id="5_pmwxt"]
+[ext_resource type="Script" uid="uid://b0yivlq88wx8l" path="res://Rooms/right_lab_door.gd" id="6_g1jfo"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ucgyn"]
 texture = ExtResource("1_227mk")
@@ -662,6 +664,12 @@ margins = Vector2i(2, 0)
 [sub_resource type="TileSet" id="TileSet_7eu7v"]
 sources/0 = SubResource("TileSetAtlasSource_ucgyn")
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_78qyl"]
+size = Vector2(10, 148)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7eu7v"]
+size = Vector2(10, 148)
+
 [node name="MainLab" type="Node2D" unique_id=428669959]
 script = ExtResource("1_ucgyn")
 
@@ -764,3 +772,20 @@ position = Vector2(325, 142)
 texture = ExtResource("1_227mk")
 region_enabled = true
 region_rect = Rect2(412, 245, 22, 11)
+
+[node name="LeftLabDoor" type="Area2D" parent="." unique_id=1928905232]
+script = ExtResource("5_pmwxt")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftLabDoor" unique_id=1363403088]
+position = Vector2(-71, 111)
+shape = SubResource("RectangleShape2D_78qyl")
+
+[node name="RightLabDoor" type="Area2D" parent="." unique_id=1349476733]
+script = ExtResource("6_g1jfo")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RightLabDoor" unique_id=710508855]
+position = Vector2(445, 111)
+shape = SubResource("RectangleShape2D_7eu7v")
+
+[connection signal="body_entered" from="LeftLabDoor" to="LeftLabDoor" method="_on_body_entered"]
+[connection signal="body_entered" from="RightLabDoor" to="RightLabDoor" method="_on_body_entered"]

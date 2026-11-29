@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://60f1besyf0bh"]
+
+[ext_resource type="Texture2D" uid="uid://cmtkfa8q3oc6j" path="res://Room_Backgrounds/labcloset.png" id="1_24t46"]
+[ext_resource type="Script" uid="uid://dy2ms8trk7kmm" path="res://Rooms/lab_closet.gd" id="1_i1x8n"]
+[ext_resource type="PackedScene" uid="uid://ckopckojylijj" path="res://player.tscn" id="2_i1x8n"]
+[ext_resource type="PackedScene" uid="uid://bki124eqmpcqg" path="res://ui.tscn" id="3_kdr4t"]
+[ext_resource type="Texture2D" uid="uid://rp4xc1jtj1sv" path="res://Item_Sprites/labcloset_evidence.png" id="3_swxlr"]
+[ext_resource type="Script" uid="uid://dhqvr31idcqnn" path="res://Rooms/closet_to_main_lab.gd" id="6_swxlr"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_swxlr"]
+texture = ExtResource("1_24t46")
+7:2/size_in_atlas = Vector2i(11, 10)
+7:2/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_78qyl"]
+sources/0 = SubResource("TileSetAtlasSource_swxlr")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_78qyl"]
+size = Vector2(10.25, 146.75)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7eu7v"]
+size = Vector2(6.5, 147.5)
+
+[node name="LabCloset" type="Node2D" unique_id=1870685827]
+script = ExtResource("1_i1x8n")
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=298938111]
+tile_map_data = PackedByteArray(0, 0, 11, 0, 7, 0, 0, 0, 7, 0, 2, 0, 0, 0)
+tile_set = SubResource("TileSet_78qyl")
+
+[node name="LabClosetEvidence" type="Sprite2D" parent="." unique_id=1338359249]
+position = Vector2(133, 181)
+texture = ExtResource("3_swxlr")
+region_enabled = true
+region_rect = Rect2(134, 167, 30, 12)
+
+[node name="PlayerCamera" type="Camera2D" parent="." unique_id=887797768]
+limit_left = 110
+limit_top = 47
+limit_right = 259
+limit_bottom = 195
+
+[node name="Player" parent="." unique_id=1836776631 instance=ExtResource("2_i1x8n")]
+
+[node name="CameraRemote" type="RemoteTransform2D" parent="Player" unique_id=832970829]
+remote_path = NodePath("../../PlayerCamera")
+
+[node name="UICanvasLayer" type="CanvasLayer" parent="." unique_id=1868457859]
+
+[node name="UI" parent="UICanvasLayer" unique_id=1540289603 instance=ExtResource("3_kdr4t")]
+
+[node name="SpawnPoint" type="Marker2D" parent="." unique_id=1962608655]
+position = Vector2(184, 163)
+
+[node name="LeftInvisibleWall" type="StaticBody2D" parent="." unique_id=1723271082]
+
+[node name="Area2D" type="CollisionShape2D" parent="LeftInvisibleWall" unique_id=1380118730]
+position = Vector2(112.125, 120.625)
+shape = SubResource("RectangleShape2D_78qyl")
+
+[node name="ClosetToMainLab" type="Area2D" parent="." unique_id=1256563681]
+script = ExtResource("6_swxlr")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ClosetToMainLab" unique_id=1789067448]
+position = Vector2(254.75, 121.25)
+shape = SubResource("RectangleShape2D_7eu7v")
+
+[connection signal="body_entered" from="ClosetToMainLab" to="ClosetToMainLab" method="_on_body_entered"]

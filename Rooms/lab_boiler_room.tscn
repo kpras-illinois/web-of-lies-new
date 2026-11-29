@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://bwbmecutsy4go"]
+
+[ext_resource type="Script" uid="uid://bwtcdeh5jjud7" path="res://Rooms/lab_boiler_room.gd" id="1_r56p0"]
+[ext_resource type="Texture2D" uid="uid://cpx22heo006dy" path="res://Room_Backgrounds/lab_storage.png" id="2_ydh35"]
+[ext_resource type="PackedScene" uid="uid://ckopckojylijj" path="res://player.tscn" id="3_1wqs3"]
+[ext_resource type="Texture2D" uid="uid://buhc07453d3sw" path="res://Item_Sprites/lab_storage_tanks.png" id="3_ydh35"]
+[ext_resource type="PackedScene" uid="uid://bki124eqmpcqg" path="res://ui.tscn" id="4_rvphp"]
+[ext_resource type="Script" uid="uid://q380wljt6die" path="res://Rooms/boiler_room_door.gd" id="6_1wqs3"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lvftn"]
+texture = ExtResource("2_ydh35")
+6:0/size_in_atlas = Vector2i(13, 14)
+6:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_45bf2"]
+sources/0 = SubResource("TileSetAtlasSource_lvftn")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_78qyl"]
+size = Vector2(28, 205)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7eu7v"]
+size = Vector2(10, 204)
+
+[node name="LabBoilerRoom" type="Node2D" unique_id=453655947]
+script = ExtResource("1_r56p0")
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=762250392]
+tile_map_data = PackedByteArray(0, 0, 12, 0, 6, 0, 0, 0, 6, 0, 0, 0, 0, 0)
+tile_set = SubResource("TileSet_45bf2")
+
+[node name="LeftTank" type="Sprite2D" parent="." unique_id=502358567]
+position = Vector2(147, 108)
+texture = ExtResource("3_ydh35")
+region_enabled = true
+region_rect = Rect2(106, 36, 83, 161)
+
+[node name="RightTank" type="Sprite2D" parent="." unique_id=425657433]
+position = Vector2(242, 108)
+texture = ExtResource("3_ydh35")
+region_enabled = true
+region_rect = Rect2(191, 36, 103, 161)
+
+[node name="PlayerCamera" type="Camera2D" parent="." unique_id=752644704]
+limit_left = 98
+limit_top = 2
+limit_right = 302
+limit_bottom = 206
+
+[node name="Player" parent="." unique_id=1836776631 instance=ExtResource("3_1wqs3")]
+
+[node name="RemoteTransform2D" type="RemoteTransform2D" parent="Player" unique_id=1068384296]
+remote_path = NodePath("../../PlayerCamera")
+
+[node name="UICanvasLayer" type="CanvasLayer" parent="." unique_id=1883462249]
+
+[node name="UI" parent="UICanvasLayer" unique_id=1540289603 instance=ExtResource("4_rvphp")]
+
+[node name="SpawnPoint" type="Marker2D" parent="." unique_id=922549983]
+position = Vector2(200, 181)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1377232558]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1530513991]
+position = Vector2(316, 104.5)
+shape = SubResource("RectangleShape2D_78qyl")
+
+[node name="BoilerRoomDoor" type="Area2D" parent="." unique_id=1885228445]
+script = ExtResource("6_1wqs3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BoilerRoomDoor" unique_id=635191465]
+position = Vector2(94, 104)
+shape = SubResource("RectangleShape2D_7eu7v")
+
+[connection signal="body_entered" from="BoilerRoomDoor" to="BoilerRoomDoor" method="_on_body_entered"]

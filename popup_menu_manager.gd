@@ -20,8 +20,9 @@ var evidencePage: int = 0
 var maxEvidencePage: int = inventory.get_evidence_count()
 
 # boolean to unlock morgue as teleportable location
-# currently has no way to be true
+# currently has no way to be false
 var morgueUnlocked: bool = true
+var labUnlocked: bool = true
 
 func _ready() -> void:
 	if mute_button.toggle_mode:
@@ -78,6 +79,15 @@ func _on_travel_to_morgue_pressed() -> void:
 		SceneTransition.transition()
 		await SceneTransition.on_transition_finished
 		get_tree().change_scene_to_file("res://Rooms/morgue_reception.tscn")
+
+# on pressing takes player to lab
+func _on_travel_to_lab_pressed() -> void:
+	# checks if you unlocked the lab
+	if labUnlocked:
+		# plays fading animation before moving
+		SceneTransition.transition()
+		await SceneTransition.on_transition_finished
+		get_tree().change_scene_to_file("res://Rooms/lab_closet.tscn")
 		
 func _show_page(step: int) -> void:
 	var items = inventory.get_all_evidence()
