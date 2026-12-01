@@ -59,6 +59,9 @@ func _on_settings_toggle_button_pressed() -> void:
 
 # on pressing takes player to WEB's office
 func _on_travel_to_web_office_pressed() -> void:
+	#Hides screen to prevent it from being clicked multiple times
+	toggle_visibility(fast_travel_screen)
+	#Lets global know where player is travelling from
 	EnteringGlobal.spawn_point = "ui"
 	# plays fading animation before moving
 	SceneTransition.transition()
@@ -67,6 +70,8 @@ func _on_travel_to_web_office_pressed() -> void:
 
 # on pressing takes player to police station corridor
 func _on_travel_to_police_station_corridor_pressed() -> void:
+	#Hides screen to prevent it from being clicked multiple times
+	toggle_visibility(fast_travel_screen)
 	# plays fading animation before moving
 	SceneTransition.transition()
 	await SceneTransition.on_transition_finished
@@ -74,6 +79,9 @@ func _on_travel_to_police_station_corridor_pressed() -> void:
 
 # on pressing takes player to morgue
 func _on_travel_to_morgue_pressed() -> void:
+	#Hides screen to prevent it from being clicked multiple times
+	toggle_visibility(fast_travel_screen)
+	#Lets global know where player is travelling from
 	EnteringGlobal.spawn_point = "ui"
 	# checks if you unlocked the morgue
 	if morgueUnlocked:
@@ -84,6 +92,9 @@ func _on_travel_to_morgue_pressed() -> void:
 
 # on pressing takes player to lab
 func _on_travel_to_lab_pressed() -> void:
+	#Hides screen to prevent it from being clicked multiple times
+	toggle_visibility(fast_travel_screen)
+	#Lets global know where player is travelling from
 	EnteringGlobal.spawn_point = "ui"
 	# checks if you unlocked the lab
 	if labUnlocked:
