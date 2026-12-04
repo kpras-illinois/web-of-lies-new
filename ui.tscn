@@ -4,6 +4,12 @@
 [ext_resource type="Script" uid="uid://b035uemsji6qt" path="res://popup_menu_manager.gd" id="1_m6e0p"]
 [ext_resource type="FontFile" uid="uid://drlsqde5oind3" path="res://Text_Fonts/Comic Sans MS.ttf" id="3_27fn8"]
 
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_27fn8"]
+load_path = "res://.godot/imported/evidence_popup.png-8f658ab0592de8d407e1f04bea62bfa6.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_nltto"]
+load_path = "res://.godot/imported/WEB_office.png-31c19a6ab1cbb84028a6e36790050daa.ctex"
+
 [node name="UI" type="Control" unique_id=1540289603]
 layout_mode = 3
 anchors_preset = 15
@@ -17,6 +23,10 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = -42.0
+offset_top = -8.0
+offset_right = -42.0
+offset_bottom = -8.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_m6e0p")
@@ -237,10 +247,10 @@ size_flags_horizontal = 4
 size_flags_vertical = 4
 
 [node name="EvidencePage0" type="NinePatchRect" parent="PopupMenu/EvidenceMenuAndButtonsContainer/EvidenceMenuContainer" unique_id=310539816]
-custom_minimum_size = Vector2(120, 150)
+custom_minimum_size = Vector2(200, 127.5)
 layout_mode = 2
-texture = ExtResource("1_fyqef")
-region_rect = Rect2(831, 231, 54, 46)
+texture = SubResource("CompressedTexture2D_27fn8")
+region_rect = Rect2(0, 1, 399, 226)
 patch_margin_left = 8
 patch_margin_top = 8
 patch_margin_right = 8
@@ -249,14 +259,14 @@ patch_margin_bottom = 8
 [node name="Label" type="Label" parent="PopupMenu/EvidenceMenuAndButtonsContainer/EvidenceMenuContainer/EvidencePage0" unique_id=425567471]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.418
-anchor_top = 0.527
-anchor_right = 0.707
-anchor_bottom = 0.744
-offset_left = -43.16
-offset_top = -11.050003
-offset_right = 26.159996
-offset_bottom = 26.399994
+anchor_left = 0.70000005
+anchor_top = 0.59400004
+anchor_right = 0.70000005
+anchor_bottom = 0.59400004
+offset_left = -28.000015
+offset_top = -44.73501
+offset_right = 27.999985
+offset_bottom = 26.264992
 theme_override_font_sizes/font_size = 8
 text = "Evidence text"
 
@@ -267,15 +277,17 @@ anchor_left = 0.5
 anchor_top = 0.554
 anchor_right = 0.5
 anchor_bottom = 0.554
-offset_left = -48.0
-offset_top = -72.100006
-offset_bottom = -27.100006
+offset_left = -68.0
+offset_top = -46.635002
+offset_right = -11.0
+offset_bottom = 6.364998
+expand_mode = 1
 
 [node name="EvidencePage1" type="NinePatchRect" parent="PopupMenu/EvidenceMenuAndButtonsContainer/EvidenceMenuContainer" unique_id=972062390]
 visible = false
 custom_minimum_size = Vector2(120, 150)
 layout_mode = 2
-texture = ExtResource("1_fyqef")
+texture = SubResource("CompressedTexture2D_nltto")
 region_rect = Rect2(399, 375, 158, 142)
 patch_margin_left = 8
 patch_margin_top = 8

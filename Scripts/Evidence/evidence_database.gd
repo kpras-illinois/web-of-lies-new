@@ -19,3 +19,15 @@ func register_items() -> void:
 		evidencelog[evidence.id] = evidence
 func get_evidence(item_id: String) -> EvidenceItem:
 	return evidencelog.get(item_id)
+	
+func collect_evidence(item_id: String) -> bool:
+	var evidence = get_evidence(item_id)
+	if evidence == null:
+		push_warning("Unknown evidence id: " + item_id)
+		return false
+	if evidenceinventory.add_item(evidence):
+		evidenceinventory.save_inventory()
+		print("Collected: ", evidence.item_name)
+		return true
+	print("You already have this evidence!")
+	return false
