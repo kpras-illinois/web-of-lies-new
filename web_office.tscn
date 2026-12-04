@@ -1226,6 +1226,7 @@ size = Vector2(85, 45)
 
 [node name="WebOffice" type="Node2D" unique_id=1668433638]
 script = ExtResource("1_v504c")
+web_office_music = ExtResource("6_0syv5")
 
 [node name="WebOfficeBackground" type="TileMapLayer" parent="." unique_id=1518715813]
 position = Vector2(400, 250)
@@ -1308,10 +1309,6 @@ mouse_filter = 2
 
 [node name="PopupMenu" parent="UICanvasLayer/UI" index="0"]
 mouse_filter = 2
-
-[node name="WebOfficeAudio" type="AudioStreamPlayer" parent="." unique_id=945576119]
-stream = ExtResource("6_0syv5")
-autoplay = true
 
 [node name="LeftOfficeWallStaticBody" type="StaticBody2D" parent="." unique_id=1198831074]
 
@@ -1479,8 +1476,11 @@ mouse_filter = 2
 text = "Esc to close"
 horizontal_alignment = 1
 
-[node name="SpawnPoint" type="Marker2D" parent="." unique_id=1908915392]
+[node name="BaseSpawnPoint" type="Marker2D" parent="." unique_id=1908915392]
 position = Vector2(410, 280)
+
+[node name="CorridorSpawnPoint" type="Marker2D" parent="." unique_id=2123113635]
+position = Vector2(270, 280)
 
 [connection signal="body_entered" from="TestDoorRoom1" to="TestDoorRoom1" method="_on_body_entered"]
 [connection signal="body_exited" from="TestDoorRoom1" to="TestDoorRoom1" method="_on_body_exited"]
