@@ -8,9 +8,9 @@
 [ext_resource type="AudioStream" uid="uid://cm4q1xmsur701" path="res://Background_Music/MP3 Tutorial Music.mp3" id="6_0syv5"]
 [ext_resource type="Texture2D" uid="uid://bgf7ctcffkud" path="res://Interactive_Sprite/tutorial_drawer.png" id="7_jb0ai"]
 [ext_resource type="Texture2D" uid="uid://capa28is2vu2l" path="res://Interactive_Sprite/tutorial_drawer_clickables.png" id="8_vl682"]
-[ext_resource type="Script" path="res://OpenFixedObjectInteractable.gd" id="9_opener"]
-[ext_resource type="Script" path="res://CameraFixedObject.gd" id="10_overlay"]
-[ext_resource type="Script" path="res://MouseClickControl.gd" id="11_click"]
+[ext_resource type="Script" uid="uid://cldqyw27hsxnq" path="res://OpenFixedObjectInteractable.gd" id="9_opener"]
+[ext_resource type="Script" uid="uid://bscaadmyp46wi" path="res://CameraFixedObject.gd" id="10_overlay"]
+[ext_resource type="Script" uid="uid://5oynd1emc5j3" path="res://MouseClickControl.gd" id="11_click"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_v504c"]
 texture = ExtResource("2_v504c")
@@ -1307,7 +1307,7 @@ offset_top = 1.0
 offset_bottom = 1.0
 mouse_filter = 2
 
-[node name="PopupMenu" parent="UICanvasLayer/UI" index="0"]
+[node name="PopupMenu" parent="UICanvasLayer/UI" index="0" unique_id=1306787920]
 mouse_filter = 2
 
 [node name="LeftOfficeWallStaticBody" type="StaticBody2D" parent="." unique_id=1198831074]
@@ -1322,14 +1322,13 @@ shape = SubResource("RectangleShape2D_v504c")
 position = Vector2(581, 251)
 shape = SubResource("RectangleShape2D_7eu7v")
 
-[node name="DrawerInteractable" type="Area2D" parent="." node_paths=PackedStringArray("fixed_object")]
+[node name="DrawerInteractable" type="Area2D" parent="." unique_id=1381206420 node_paths=PackedStringArray("fixed_object")]
 position = Vector2(363, 286)
 collision_layer = 2
 collision_mask = 0
-input_pickable = true
 script = ExtResource("9_opener")
-interaction_name = "Open drawer"
 fixed_object = NodePath("../DrawerOverlay")
+interaction_name = "Open drawer"
 
 [node name="Sprite2D2" type="Sprite2D" parent="DrawerInteractable" unique_id=919826533]
 texture = ExtResource("2_v504c")
@@ -1339,46 +1338,42 @@ region_rect = Rect2(122, 200, 67, 36)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DrawerInteractable" unique_id=159282456]
 shape = SubResource("RectangleShape2D_bhunq")
 
-[node name="Proximity" type="Area2D" parent="DrawerInteractable" node_paths=PackedStringArray("fixed_object")]
+[node name="Proximity" type="Area2D" parent="DrawerInteractable" unique_id=734424959 node_paths=PackedStringArray("fixed_object")]
 position = Vector2(0, -6)
 collision_layer = 2
 collision_mask = 0
 input_pickable = false
 script = ExtResource("9_opener")
-interaction_name = "Open drawer"
 fixed_object = NodePath("../../DrawerOverlay")
+interaction_name = "Open drawer"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="DrawerInteractable/Proximity"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DrawerInteractable/Proximity" unique_id=215290320]
 shape = SubResource("RectangleShape2D_proximity")
 
-[node name="DrawerOverlay" type="CanvasLayer" parent="." node_paths=PackedStringArray("content")]
+[node name="DrawerOverlay" type="CanvasLayer" parent="." unique_id=483924426 node_paths=PackedStringArray("content")]
 layer = 20
 visible = false
 script = ExtResource("10_overlay")
 content = NodePath("Screen/Drawer")
-start_open = false
-close_on_cancel = true
 
-[node name="Screen" type="Control" parent="DrawerOverlay"]
+[node name="Screen" type="Control" parent="DrawerOverlay" unique_id=1360838398]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-mouse_filter = 0
 
-[node name="Backdrop" type="ColorRect" parent="DrawerOverlay/Screen"]
+[node name="Backdrop" type="ColorRect" parent="DrawerOverlay/Screen" unique_id=1275070297]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-mouse_filter = 0
 color = Color(0, 0, 0, 0.45)
 
-[node name="Drawer" type="Control" parent="DrawerOverlay/Screen"]
+[node name="Drawer" type="Control" parent="DrawerOverlay/Screen" unique_id=276999519]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -1391,7 +1386,6 @@ offset_right = 480.0
 offset_bottom = 300.0
 grow_horizontal = 2
 grow_vertical = 2
-mouse_filter = 0
 
 [node name="Background" type="TextureRect" parent="DrawerOverlay/Screen/Drawer" unique_id=594364220]
 layout_mode = 1
@@ -1417,46 +1411,47 @@ expand_mode = 1
 
 [node name="Item1" type="Control" parent="DrawerOverlay/Screen/Drawer" unique_id=1326709690]
 layout_mode = 1
+anchors_preset = 0
 offset_left = 470.0
 offset_top = 139.23215
-offset_right = 842.24234
+offset_right = 842.2423
 offset_bottom = 471.7863
-mouse_filter = 0
 mouse_default_cursor_shape = 2
 script = ExtResource("11_click")
 
 [node name="Item2" type="Control" parent="DrawerOverlay/Screen/Drawer" unique_id=1288440795]
 layout_mode = 1
+anchors_preset = 0
 offset_left = 177.56781
 offset_top = 231.39392
 offset_right = 342.2785
 offset_bottom = 336.55255
-mouse_filter = 0
 mouse_default_cursor_shape = 2
 script = ExtResource("11_click")
 
 [node name="Item3" type="Control" parent="DrawerOverlay/Screen/Drawer" unique_id=1508108705]
 layout_mode = 1
+anchors_preset = 0
 offset_left = 92.29659
 offset_top = 371.6194
 offset_right = 236.38347
 offset_bottom = 464.77463
-mouse_filter = 0
 mouse_default_cursor_shape = 2
 script = ExtResource("11_click")
 
 [node name="Item4" type="Control" parent="DrawerOverlay/Screen/Drawer" unique_id=44167867]
 layout_mode = 1
+anchors_preset = 0
 offset_left = 191.74503
 offset_top = 430.21707
 offset_right = 674.43036
 offset_bottom = 536.88654
-mouse_filter = 0
 mouse_default_cursor_shape = 2
 script = ExtResource("11_click")
 
-[node name="CloseButton" type="Button" parent="DrawerOverlay/Screen/Drawer"]
+[node name="CloseButton" type="Button" parent="DrawerOverlay/Screen/Drawer" unique_id=386517784]
 layout_mode = 1
+anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
 offset_left = -96.0
@@ -1465,14 +1460,14 @@ offset_right = -8.0
 offset_bottom = 48.0
 text = "Close"
 
-[node name="Hint" type="Label" parent="DrawerOverlay/Screen/Drawer"]
+[node name="Hint" type="Label" parent="DrawerOverlay/Screen/Drawer" unique_id=1621738489]
 layout_mode = 1
+anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_top = -40.0
 offset_bottom = -8.0
-mouse_filter = 2
 text = "Esc to close"
 horizontal_alignment = 1
 
