@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://cigi778dvs55i"]
+
+[ext_resource type="Texture2D" uid="uid://cgat3bbqpewd7" path="res://Interrogation/Interrogationsprites/martclose1.png" id="1_tvx1k"]
+[ext_resource type="Texture2D" uid="uid://c8vo63pibc3mu" path="res://Interrogation/Interrogationsprites/martclose2.png" id="2_be3mh"]
+[ext_resource type="Texture2D" uid="uid://d4emhj2js2di" path="res://Interrogation/Interrogationsprites/martclose3.png" id="3_hthr2"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_lq0wg"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_h6c2s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_tvx1k")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_be3mh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_hthr2")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Interrogation" type="Node2D" unique_id=703479394]
+
+[node name="Background" type="TextureRect" parent="." unique_id=518923700]
+offset_right = 400.0
+offset_bottom = 225.0
+texture = SubResource("CompressedTexture2D_lq0wg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1736993198]
+position = Vector2(200, 146)
+sprite_frames = SubResource("SpriteFrames_h6c2s")
+frame = 1
+frame_progress = 0.042256944
