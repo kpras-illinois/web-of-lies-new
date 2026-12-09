@@ -45,7 +45,6 @@ func _on_toggle_menu_button_pressed() -> void:
 
 # on pressing evidence toggle button, reveals menu and hides original toggle
 func _on_evidence_sheet_toggle_button_pressed() -> void:
-	
 	toggle_visibility(evidence_screen)
 	toggle_visibility(menu_screen)
 

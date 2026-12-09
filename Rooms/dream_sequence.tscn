@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://ddi7al1gmja3c"]
+
+[ext_resource type="Script" uid="uid://3shpdqncneu4" path="res://Rooms/dream_sequence.gd" id="1_5djlc"]
+[ext_resource type="Texture2D" uid="uid://b2req17jtbmyj" path="res://Room_Backgrounds/Dream_sequence.png" id="1_gof0p"]
+[ext_resource type="PackedScene" uid="uid://ckopckojylijj" path="res://player.tscn" id="2_5djlc"]
+[ext_resource type="PackedScene" uid="uid://bki124eqmpcqg" path="res://ui.tscn" id="4_b1441"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_b1441"]
+texture = ExtResource("1_gof0p")
+texture_region_size = Vector2i(10, 10)
+0:0/size_in_atlas = Vector2i(41, 21)
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_78qyl"]
+tile_size = Vector2i(10, 10)
+sources/3 = SubResource("TileSetAtlasSource_b1441")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_iaktr"]
+texture = ExtResource("1_gof0p")
+margins = Vector2i(9, 1)
+texture_region_size = Vector2i(6, 10)
+10:22/size_in_atlas = Vector2i(41, 4)
+10:22/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_7eu7v"]
+tile_size = Vector2i(10, 10)
+sources/0 = SubResource("TileSetAtlasSource_iaktr")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_78qyl"]
+size = Vector2(20, 188)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7eu7v"]
+size = Vector2(20, 188)
+
+[node name="DreamSequence" type="Node2D" unique_id=109841850]
+script = ExtResource("1_5djlc")
+
+[node name="DreamBackground" type="TileMapLayer" parent="." unique_id=1879742065]
+tile_map_data = PackedByteArray(0, 0, 20, 0, 10, 0, 3, 0, 0, 0, 0, 0, 0, 0)
+tile_set = SubResource("TileSet_78qyl")
+
+[node name="DreamSign" type="Sprite2D" parent="." unique_id=1305093698]
+position = Vector2(96, 158)
+texture = ExtResource("1_gof0p")
+region_enabled = true
+region_rect = Rect2(18, 212, 33, 60)
+
+[node name="PlayerCamera" type="Camera2D" parent="." unique_id=231970878]
+limit_left = 6
+limit_top = 0
+limit_right = 404
+limit_bottom = 225
+
+[node name="Player" parent="." unique_id=1836776631 instance=ExtResource("2_5djlc")]
+
+[node name="CameraRemote" type="RemoteTransform2D" parent="Player" unique_id=1787079914]
+remote_path = NodePath("../../PlayerCamera")
+
+[node name="DreamGrass" type="TileMapLayer" parent="." unique_id=1963972627]
+tile_map_data = PackedByteArray(0, 0, 12, 0, 20, 0, 0, 0, 10, 0, 22, 0, 0, 0, 36, 0, 20, 0, 0, 0, 10, 0, 22, 0, 0, 0)
+tile_set = SubResource("TileSet_7eu7v")
+
+[node name="UICanvasLayer" type="CanvasLayer" parent="." unique_id=2107137004]
+
+[node name="UI" parent="UICanvasLayer" unique_id=1540289603 instance=ExtResource("4_b1441")]
+
+[node name="SpawnPoint" type="Marker2D" parent="." unique_id=1022525177]
+position = Vector2(58, 164)
+
+[node name="LeftWall" type="StaticBody2D" parent="." unique_id=15223374]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftWall" unique_id=202417761]
+position = Vector2(-5, 94)
+shape = SubResource("RectangleShape2D_78qyl")
+
+[node name="RightWall" type="StaticBody2D" parent="." unique_id=1812823844]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RightWall" unique_id=1195768066]
+position = Vector2(414, 94)
+shape = SubResource("RectangleShape2D_7eu7v")
