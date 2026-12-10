@@ -9,9 +9,8 @@
 [ext_resource type="PackedScene" uid="uid://bki124eqmpcqg" path="res://ui.tscn" id="7_xrtr7"]
 [ext_resource type="Texture2D" uid="uid://cnci7nmiyosn2" path="res://detective_car_1x1-Sheet.png" id="8_fnm42"]
 [ext_resource type="Script" uid="uid://bmc2kpbe2aqw5" path="res://Rooms/webmobile_button.gd" id="9_rf61f"]
-[ext_resource type="Texture2D" uid="uid://bxvsvx5n8sclf" path="res://Testing_Rooms/WEB_office.png" id="10_qg87f"]
 [ext_resource type="Script" uid="uid://u7qs88dvhdh4" path="res://Rooms/webmobile_ui.gd" id="10_xqg4x"]
-[ext_resource type="FontFile" uid="uid://drlsqde5oind3" path="res://Text_Fonts/Comic Sans MS.ttf" id="12_vq5dx"]
+[ext_resource type="Texture2D" uid="uid://mymh2m6tojuq" path="res://Item_Sprites/A_open_map.png" id="11_qg87f"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ydf2m"]
 texture = ExtResource("1_sc7kv")
@@ -182,6 +181,10 @@ region = Rect2(8, 8, 120, 45)
 atlas = ExtResource("8_fnm42")
 region = Rect2(148, 8, 120, 45)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_08lcq"]
+atlas = ExtResource("11_qg87f")
+region = Rect2(36, 7, 142, 135)
+
 [node name="PoliceExterior" type="Node2D" unique_id=1552389098]
 script = ExtResource("1_ydf2m")
 
@@ -264,38 +267,12 @@ size_flags_vertical = 4
 script = ExtResource("10_xqg4x")
 fast_travel_screen = NodePath(".")
 
-[node name="NinePatchRect" type="NinePatchRect" parent="UICanvasLayer/WebmobileUI" unique_id=1247905073]
+[node name="NinePatchRect" type="TextureRect" parent="UICanvasLayer/WebmobileUI" unique_id=2025118553]
 custom_minimum_size = Vector2(120, 150)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-texture = ExtResource("10_qg87f")
-region_rect = Rect2(1255, 431, 94, 46)
-patch_margin_left = 8
-patch_margin_top = 8
-patch_margin_right = 8
-patch_margin_bottom = 8
-
-[node name="WebmobileUISpacingContainer" type="VBoxContainer" parent="UICanvasLayer/WebmobileUI" unique_id=1687551818]
-layout_mode = 2
-size_flags_vertical = 0
-theme_override_constants/separation = 3
-
-[node name="WebmobileUITitleSpacer" type="Control" parent="UICanvasLayer/WebmobileUI/WebmobileUISpacingContainer" unique_id=1294945576]
-layout_mode = 2
-
-[node name="WebmobileUITitleContainer" type="HBoxContainer" parent="UICanvasLayer/WebmobileUI/WebmobileUISpacingContainer" unique_id=797690128]
-layout_mode = 2
-theme_override_constants/separation = 40
-
-[node name="WebmobileUITitleSpacing" type="Control" parent="UICanvasLayer/WebmobileUI/WebmobileUISpacingContainer/WebmobileUITitleContainer" unique_id=1174374387]
-layout_mode = 2
-
-[node name="WebmobileUITitle" type="Label" parent="UICanvasLayer/WebmobileUI/WebmobileUISpacingContainer/WebmobileUITitleContainer" unique_id=273446030]
-layout_mode = 2
-theme_override_fonts/font = ExtResource("12_vq5dx")
-theme_override_font_sizes/font_size = 10
-text = "Travel to:"
+texture = SubResource("AtlasTexture_08lcq")
 
 [node name="WebmobileUIToggleContainer" type="VBoxContainer" parent="UICanvasLayer/WebmobileUI" unique_id=335346986]
 layout_mode = 2
@@ -316,7 +293,7 @@ text = "Close"
 [node name="WebmobilePlacesMarginContainer" type="MarginContainer" parent="UICanvasLayer/WebmobileUI" unique_id=1864022117]
 layout_mode = 2
 theme_override_constants/margin_left = 8
-theme_override_constants/margin_top = 20
+theme_override_constants/margin_top = 28
 
 [node name="WebmobilePlacesContainer" type="VBoxContainer" parent="UICanvasLayer/WebmobileUI/WebmobilePlacesMarginContainer" unique_id=252024448]
 layout_mode = 2

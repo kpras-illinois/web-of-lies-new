@@ -6,6 +6,7 @@ extends MarginContainer
 @export var evidence_screen: HBoxContainer
 @export var settings_menu: VBoxContainer
 @export var mute_button: Button
+@export var toggle_menu: TextureButton
 # probably temporary code down here? Idk this feels like poor programming lmao
 @export var evidence_page_0: NinePatchRect
 @export var evidence_page_1: NinePatchRect
@@ -41,20 +42,24 @@ func toggle_visibility(object):
 func _on_toggle_menu_button_pressed() -> void:
 	toggle_visibility(menu_screen)
 	toggle_visibility(open_menu_screen)
+	toggle_visibility(toggle_menu)
 
 # on pressing evidence toggle button, reveals menu and hides original toggle
 func _on_evidence_sheet_toggle_button_pressed() -> void:
 	toggle_visibility(evidence_screen)
 	toggle_visibility(menu_screen)
+	toggle_visibility(toggle_menu)
 
 # on pressing toggle button, reveals fast travel menu and hides regular menu
 func _on_travel_to_toggle_button_pressed() -> void:
 	toggle_visibility(fast_travel_screen)
 	toggle_visibility(menu_screen)
+	toggle_visibility(toggle_menu)
 
 func _on_settings_toggle_button_pressed() -> void:
 	toggle_visibility(settings_menu)
 	toggle_visibility(menu_screen)
+	toggle_visibility(toggle_menu)
 
 # on pressing takes player to WEB's office
 func _on_travel_to_web_office_pressed() -> void:

@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://cntblc3g16uq7" path="res://Room_Backgrounds/DEtective!!_OFFICE_assetsheet.png" id="2_v504c"]
 [ext_resource type="PackedScene" uid="uid://ckopckojylijj" path="res://player.tscn" id="3_hw4yx"]
 [ext_resource type="Script" uid="uid://6l2sqcr1jyql" path="res://test_door.gd" id="4_jb0ai"]
+[ext_resource type="Texture2D" uid="uid://bwkc16735fp0g" path="res://Item_Sprites/EVIDENCE_board_detective_office.png" id="4_jkhsu"]
 [ext_resource type="PackedScene" uid="uid://bki124eqmpcqg" path="res://ui.tscn" id="5_vl682"]
 [ext_resource type="AudioStream" uid="uid://cm4q1xmsur701" path="res://Background_Music/MP3 Tutorial Music.mp3" id="6_0syv5"]
 [ext_resource type="Texture2D" uid="uid://bgf7ctcffkud" path="res://Interactive_Sprite/tutorial_drawer.png" id="7_jb0ai"]
@@ -1242,9 +1243,9 @@ texture = ExtResource("2_v504c")
 region_enabled = true
 region_rect = Rect2(278, 188, 45, 48)
 
-[node name="OfficeWindow" type="Sprite2D" parent="." unique_id=1334629662]
+[node name="OfficeBoard" type="Sprite2D" parent="." unique_id=1334629662]
 position = Vector2(448, 257)
-texture = ExtResource("2_v504c")
+texture = ExtResource("4_jkhsu")
 region_enabled = true
 region_rect = Rect2(354, 150, 86, 86)
 
