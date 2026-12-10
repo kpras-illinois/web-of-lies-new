@@ -5,6 +5,7 @@
 [ext_resource type="AudioStream" uid="uid://cua1h46sp6xhw" path="res://Background_Music/Welcome to the Morgue.mp3" id="2_o6ith"]
 [ext_resource type="PackedScene" uid="uid://ckopckojylijj" path="res://player.tscn" id="2_w6og8"]
 [ext_resource type="PackedScene" uid="uid://bki124eqmpcqg" path="res://ui.tscn" id="3_72sf4"]
+[ext_resource type="Texture2D" uid="uid://d4da8ml3i72dr" path="res://Assets/NEW_evidence (1).png" id="4_qjn33"]
 [ext_resource type="Texture2D" uid="uid://cvhs46tv8rvp2" path="res://NPC_Sprites/day1_fly.png" id="5_4sxtg"]
 [ext_resource type="Script" uid="uid://brpxjfr6adlk2" path="res://Rooms/door_to_office_from_main_morgue.gd" id="5_kxdhl"]
 [ext_resource type="Script" uid="uid://bev601kmigas3" path="res://Rooms/fly_collision_box.gd" id="6_v1ivr"]
@@ -1961,14 +1962,14 @@ texture_region_size = Vector2i(8, 8)
 tile_size = Vector2i(8, 8)
 sources/0 = SubResource("TileSetAtlasSource_2d5gy")
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yuk3x"]
+size = Vector2(99, 64)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_08lcq"]
 size = Vector2(20, 142)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_78qyl"]
 size = Vector2(9, 72)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_yuk3x"]
-size = Vector2(99, 64)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_l26pu"]
 animations = [{
@@ -2036,6 +2037,24 @@ texture = ExtResource("1_72sf4")
 region_enabled = true
 region_rect = Rect2(449, 372, 74, 31)
 
+[node name="NewEvidence(1)" type="Sprite2D" parent="AutopsyBed" unique_id=174981161]
+modulate = Color(0.94509804, 1, 1, 1)
+z_index = 1
+position = Vector2(-39, 129)
+texture = ExtResource("4_qjn33")
+offset = Vector2(45, -141)
+hframes = 2
+vframes = 2
+
+[node name="BodyEvidenceCollisionBox" type="Area2D" parent="AutopsyBed/NewEvidence(1)" unique_id=1998416563]
+position = Vector2(39.65, -148.31)
+scale = Vector2(0.66, 0.29)
+script = ExtResource("6_v1ivr")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AutopsyBed/NewEvidence(1)/BodyEvidenceCollisionBox" unique_id=1992377988]
+position = Vector2(0.5, 0)
+shape = SubResource("RectangleShape2D_yuk3x")
+
 [node name="AutopsyLights" type="Sprite2D" parent="." unique_id=2042742590]
 z_index = 1
 position = Vector2(388, 74)
@@ -2044,10 +2063,29 @@ region_enabled = true
 region_rect = Rect2(452, 278, 64, 70)
 
 [node name="MedicalTray" type="Sprite2D" parent="." unique_id=90130881]
+z_index = 1
 position = Vector2(449, 148)
 texture = ExtResource("1_72sf4")
 region_enabled = true
 region_rect = Rect2(529, 371, 32, 32)
+
+[node name="NewEvidence(2)" type="Sprite2D" parent="MedicalTray" unique_id=2066100787]
+modulate = Color(0.94509804, 1, 1, 1)
+position = Vector2(-44, 126)
+texture = ExtResource("4_qjn33")
+offset = Vector2(45, -141)
+hframes = 12
+vframes = 5
+frame = 55
+
+[node name="BodyEvidenceCollisionBox" type="Area2D" parent="MedicalTray/NewEvidence(2)" unique_id=1733892030]
+position = Vector2(405, 132)
+script = ExtResource("6_v1ivr")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MedicalTray/NewEvidence(2)/BodyEvidenceCollisionBox" unique_id=1172000151]
+position = Vector2(-358.99997, -275)
+scale = Vector2(0.215, 0.12)
+shape = SubResource("RectangleShape2D_yuk3x")
 
 [node name="PlayerCamera" type="Camera2D" parent="." unique_id=207667037]
 limit_left = -94
@@ -2099,6 +2137,7 @@ shape = SubResource("RectangleShape2D_yuk3x")
 position = Vector2(427, 132)
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CharacterBody2D" unique_id=1119915582]
+position = Vector2(10.035, 0)
 sprite_frames = SubResource("SpriteFrames_l26pu")
 
 [node name="DoorToMartOffice" type="Area2D" parent="." unique_id=430349451]
@@ -2108,9 +2147,34 @@ script = ExtResource("8_gp11j")
 position = Vector2(490, 101.5)
 shape = SubResource("RectangleShape2D_7eu7v")
 
+[node name="NewEvidence(3)" type="Sprite2D" parent="DoorToMartOffice" unique_id=164350914]
+modulate = Color(0.94509804, 1, 1, 1)
+position = Vector2(381, 222)
+texture = ExtResource("4_qjn33")
+centered = false
+offset = Vector2(45, -152.545)
+hframes = 9
+vframes = 3
+frame = 22
+
+[node name="BodyEvidenceCollisionBox" type="Area2D" parent="DoorToMartOffice/NewEvidence(3)" unique_id=1385228959]
+position = Vector2(410, 132)
+script = ExtResource("6_v1ivr")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DoorToMartOffice/NewEvidence(3)/BodyEvidenceCollisionBox" unique_id=1015041946]
+position = Vector2(-355.19, -270.785)
+scale = Vector2(0.215, 0.3)
+shape = SubResource("RectangleShape2D_yuk3x")
+
+[connection signal="body_entered" from="AutopsyBed/NewEvidence(1)/BodyEvidenceCollisionBox" to="AutopsyBed/NewEvidence(1)/BodyEvidenceCollisionBox" method="_on_body_entered"]
+[connection signal="body_exited" from="AutopsyBed/NewEvidence(1)/BodyEvidenceCollisionBox" to="AutopsyBed/NewEvidence(1)/BodyEvidenceCollisionBox" method="_on_body_exited"]
+[connection signal="body_entered" from="MedicalTray/NewEvidence(2)/BodyEvidenceCollisionBox" to="MedicalTray/NewEvidence(2)/BodyEvidenceCollisionBox" method="_on_body_entered"]
+[connection signal="body_exited" from="MedicalTray/NewEvidence(2)/BodyEvidenceCollisionBox" to="MedicalTray/NewEvidence(2)/BodyEvidenceCollisionBox" method="_on_body_exited"]
 [connection signal="body_entered" from="DoorToOfficeFromMainMorgue" to="DoorToOfficeFromMainMorgue" method="_on_body_entered"]
 [connection signal="body_exited" from="DoorToOfficeFromMainMorgue" to="DoorToOfficeFromMainMorgue" method="_on_body_exited"]
 [connection signal="body_entered" from="FlyCollisionBox" to="FlyCollisionBox" method="_on_body_entered"]
 [connection signal="body_exited" from="FlyCollisionBox" to="FlyCollisionBox" method="_on_body_exited"]
 [connection signal="body_entered" from="DoorToMartOffice" to="DoorToMartOffice" method="_on_body_entered"]
 [connection signal="body_exited" from="DoorToMartOffice" to="DoorToMartOffice" method="_on_body_exited"]
+[connection signal="body_entered" from="DoorToMartOffice/NewEvidence(3)/BodyEvidenceCollisionBox" to="DoorToMartOffice/NewEvidence(3)/BodyEvidenceCollisionBox" method="_on_body_entered"]
+[connection signal="body_exited" from="DoorToMartOffice/NewEvidence(3)/BodyEvidenceCollisionBox" to="DoorToMartOffice/NewEvidence(3)/BodyEvidenceCollisionBox" method="_on_body_exited"]
