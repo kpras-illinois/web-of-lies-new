@@ -85,6 +85,8 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_top = 1.0
+offset_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_m6e0p")
@@ -278,7 +280,6 @@ theme_override_font_sizes/font_size = 4
 text = "Laboratory"
 
 [node name="EvidenceMenuAndButtonsContainer" type="HBoxContainer" parent="PopupMenu" unique_id=283235307]
-visible = false
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
@@ -371,6 +372,11 @@ size_flags_vertical = 4
 theme_override_font_sizes/font_size = 5
 text = "Right
 Button"
+
+[node name="Present" type="Button" parent="PopupMenu/EvidenceMenuAndButtonsContainer" unique_id=1758883172]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "Present"
 
 [node name="SettingsMenuContainer" type="VBoxContainer" parent="PopupMenu" unique_id=1223493754]
 visible = false

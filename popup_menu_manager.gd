@@ -12,6 +12,7 @@ extends MarginContainer
 @export var evidence_page_1: NinePatchRect
 @export var page0texture: TextureRect
 @export var page0text: Label
+@export var present_button: Button
 
 var default_texture = load("res://icon.svg")
 
