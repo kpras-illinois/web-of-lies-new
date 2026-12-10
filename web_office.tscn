@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://cntblc3g16uq7" path="res://Room_Backgrounds/DEtective!!_OFFICE_assetsheet.png" id="2_v504c"]
 [ext_resource type="PackedScene" uid="uid://ckopckojylijj" path="res://player.tscn" id="3_hw4yx"]
 [ext_resource type="Script" uid="uid://6l2sqcr1jyql" path="res://test_door.gd" id="4_jb0ai"]
+[ext_resource type="Texture2D" uid="uid://bwkc16735fp0g" path="res://Item_Sprites/EVIDENCE_board_detective_office.png" id="4_jkhsu"]
 [ext_resource type="PackedScene" uid="uid://bki124eqmpcqg" path="res://ui.tscn" id="5_vl682"]
 [ext_resource type="AudioStream" uid="uid://cm4q1xmsur701" path="res://Background_Music/MP3 Tutorial Music.mp3" id="6_0syv5"]
 [ext_resource type="Texture2D" uid="uid://bgf7ctcffkud" path="res://Interactive_Sprite/tutorial_drawer.png" id="7_jb0ai"]
@@ -1212,9 +1213,6 @@ sources/1 = SubResource("TileSetAtlasSource_v504c")
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_60qff"]
 size = Vector2(18.5, 120)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_v504c"]
-size = Vector2(20, 117)
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7eu7v"]
 size = Vector2(29.5, 126)
 
@@ -1245,9 +1243,9 @@ texture = ExtResource("2_v504c")
 region_enabled = true
 region_rect = Rect2(278, 188, 45, 48)
 
-[node name="OfficeWindow" type="Sprite2D" parent="." unique_id=1334629662]
+[node name="OfficeBoard" type="Sprite2D" parent="." unique_id=1334629662]
 position = Vector2(448, 257)
-texture = ExtResource("2_v504c")
+texture = ExtResource("4_jkhsu")
 region_enabled = true
 region_rect = Rect2(354, 150, 86, 86)
 
@@ -1297,7 +1295,7 @@ remote_path = NodePath("../../PlayerCamera")
 script = ExtResource("4_jb0ai")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="TestDoorRoom1" unique_id=1022635628]
-position = Vector2(229, 250)
+position = Vector2(223, 250)
 shape = SubResource("RectangleShape2D_60qff")
 
 [node name="UICanvasLayer" type="CanvasLayer" parent="." unique_id=794855588]
@@ -1308,13 +1306,10 @@ offset_bottom = 1.0
 mouse_filter = 2
 
 [node name="PopupMenu" parent="UICanvasLayer/UI" index="0" unique_id=1306787920]
+offset_top = -1.0
+offset_bottom = -1.0
+offset_transform_enabled = true
 mouse_filter = 2
-
-[node name="LeftOfficeWallStaticBody" type="StaticBody2D" parent="." unique_id=1198831074]
-
-[node name="LeftOfficeInvisibleWall" type="CollisionShape2D" parent="LeftOfficeWallStaticBody" unique_id=1617221988]
-position = Vector2(209, 251)
-shape = SubResource("RectangleShape2D_v504c")
 
 [node name="RightOfficeWallStaticBody" type="StaticBody2D" parent="." unique_id=677868712]
 
@@ -1458,6 +1453,7 @@ offset_left = -96.0
 offset_top = 8.0
 offset_right = -8.0
 offset_bottom = 48.0
+grow_horizontal = 0
 text = "Close"
 
 [node name="Hint" type="Label" parent="DrawerOverlay/Screen/Drawer" unique_id=1621738489]
@@ -1468,6 +1464,8 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 offset_top = -40.0
 offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 0
 text = "Esc to close"
 horizontal_alignment = 1
 

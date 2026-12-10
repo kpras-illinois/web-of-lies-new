@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://cwpfcd8nw33pm" path="res://Room_Backgrounds/Police_Station_Corridor_sheet_1x1.png" id="2_7tsfr"]
 [ext_resource type="PackedScene" uid="uid://ckopckojylijj" path="res://player.tscn" id="3_5k25i"]
 [ext_resource type="PackedScene" uid="uid://bki124eqmpcqg" path="res://ui.tscn" id="5_pkhbd"]
+[ext_resource type="Script" uid="uid://bbvb8val2ty6i" path="res://door_to_exterior.gd" id="6_5k25i"]
 [ext_resource type="Script" uid="uid://d00onnhkivnfj" path="res://door_to_office.gd" id="6_7mga5"]
 [ext_resource type="AudioStream" uid="uid://cm4q1xmsur701" path="res://Background_Music/MP3 Tutorial Music.mp3" id="6_vpqoh"]
 
@@ -2035,6 +2036,9 @@ sources/4 = SubResource("TileSetAtlasSource_7tsfr")
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_78qyl"]
 size = Vector2(8, 74)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7eu7v"]
+size = Vector2(56, 78)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vb620"]
 size = Vector2(20, 136)
 
@@ -2140,6 +2144,13 @@ script = ExtResource("6_7mga5")
 position = Vector2(487, 133)
 shape = SubResource("RectangleShape2D_78qyl")
 
+[node name="DoorToExterior" type="Area2D" parent="." unique_id=2133659281]
+script = ExtResource("6_5k25i")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DoorToExterior" unique_id=1017568617]
+position = Vector2(184, 131)
+shape = SubResource("RectangleShape2D_7eu7v")
+
 [node name="UICanvasLayer" type="CanvasLayer" parent="." unique_id=673719852]
 
 [node name="UI" parent="UICanvasLayer" unique_id=1540289603 instance=ExtResource("5_pkhbd")]
@@ -2161,7 +2172,9 @@ shape = SubResource("RectangleShape2D_08lcq")
 position = Vector2(460, 146)
 
 [node name="ExteriorSpawnPoint" type="Marker2D" parent="." unique_id=37758118]
-position = Vector2(212, 146)
+position = Vector2(184, 146)
 
 [connection signal="body_entered" from="DoorToOffice" to="DoorToOffice" method="_on_body_entered"]
 [connection signal="body_exited" from="DoorToOffice" to="DoorToOffice" method="_on_body_exited"]
+[connection signal="body_entered" from="DoorToExterior" to="DoorToExterior" method="_on_body_entered"]
+[connection signal="body_exited" from="DoorToExterior" to="DoorToExterior" method="_on_body_exited"]
