@@ -28,6 +28,9 @@ var labUnlocked: bool = true
 func _ready() -> void:
 	if mute_button.toggle_mode:
 		mute_button.set_pressed_no_signal(BackgroundMusicManager.is_muted)
+	present_button.pressed.connect(_on_present_button_pressed)
+	EvidenceDatabase.present_mode_changed.connect(func(_on): _update_present_button())
+	_update_present_button()
 
 # decides whether to show the menu or not, by default menu is not seen
 func toggle_visibility(object):
@@ -47,7 +50,8 @@ func _on_toggle_menu_button_pressed() -> void:
 func _on_evidence_sheet_toggle_button_pressed() -> void:
 	toggle_visibility(evidence_screen)
 	toggle_visibility(menu_screen)
-
+	_show_page(0)
+	_update_present_button()
 # on pressing toggle button, reveals fast travel menu and hides regular menu
 func _on_travel_to_toggle_button_pressed() -> void:
 	toggle_visibility(fast_travel_screen)
@@ -127,3 +131,18 @@ func _on_evidence_menu_right_button_pressed() -> void:
 func _on_mute_button_pressed() -> void:
 	var next_muted: bool = not BackgroundMusicManager.is_muted
 	BackgroundMusicManager.set_mute(next_muted)
+	
+func _update_present_button() -> void:
+	present_button.visible = EvidenceDatabase.present_mode
+	present_button.disabled = inventory.get_evidence_count() == 0
+
+func _on_present_button_pressed() -> void:
+	var items = inventory.get_all_evidence()
+	if items.is_empty():
+		return
+	var item: EvidenceItem = items[clampi(evidencePage, 0, items.size() - 1)]
+	# close the notebook back to the closed menu state
+	evidence_screen.visible = false
+	menu_screen.visible = false
+	open_menu_screen.visible = true
+	EvidenceDatabase.evidence_presented.emit(item.id)

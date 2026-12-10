@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://cu5ai2fi4d4h"]
+
+[ext_resource type="Script" uid="uid://b1nvso4au1wpq" path="res://Scripts/dialoge_test.gd" id="1_h823i"]
+[ext_resource type="PackedScene" uid="uid://cmcxbkq40uf2m" path="res://Scenes/dailogue_interface.tscn" id="2_akegw"]
+[ext_resource type="Script" uid="uid://41krgcqv2mq2" path="res://Interrogation/dialogue_drawer_interrogation.gd" id="3_akegw"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s2lbf"]
+size = Vector2(209, 228)
+
+[node name="Dialoge Test" type="Node2D" unique_id=2011257600]
+script = ExtResource("1_h823i")
+
+[node name="Box" type="CharacterBody2D" parent="." unique_id=1544065469]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Box" unique_id=2081614573]
+position = Vector2(1, 1)
+shape = SubResource("RectangleShape2D_s2lbf")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1356601571]
+position = Vector2(274, 24)
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=210907891]
+
+[node name="DialogueDrawer" parent="HUD" unique_id=2137612320 instance=ExtResource("2_akegw")]
+anchors_preset = 11
+script = ExtResource("3_akegw")

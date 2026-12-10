@@ -1,10 +1,12 @@
 [gd_scene format=3 uid="uid://cigi778dvs55i"]
 
+[ext_resource type="Texture2D" uid="uid://crhvk716pf2k" path="res://Interrogation/Interrogationsprites/interrogation_background.png" id="1_mgw1v"]
 [ext_resource type="Texture2D" uid="uid://cgat3bbqpewd7" path="res://Interrogation/Interrogationsprites/martclose1.png" id="1_tvx1k"]
 [ext_resource type="Texture2D" uid="uid://c8vo63pibc3mu" path="res://Interrogation/Interrogationsprites/martclose2.png" id="2_be3mh"]
 [ext_resource type="Texture2D" uid="uid://d4emhj2js2di" path="res://Interrogation/Interrogationsprites/martclose3.png" id="3_hthr2"]
-
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_lq0wg"]
+[ext_resource type="PackedScene" uid="uid://bki124eqmpcqg" path="res://ui.tscn" id="5_k6ffg"]
+[ext_resource type="PackedScene" uid="uid://cu5ai2fi4d4h" path="res://Interrogation/dialoge_test.tscn" id="6_q0iqh"]
+[ext_resource type="Script" uid="uid://ct4do1k0q7f1s" path="res://Interrogation/dialoge_test_interrogation.gd" id="7_tshry"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_h6c2s"]
 animations = [{
@@ -28,7 +30,7 @@ animations = [{
 [node name="Background" type="TextureRect" parent="." unique_id=518923700]
 offset_right = 400.0
 offset_bottom = 225.0
-texture = SubResource("CompressedTexture2D_lq0wg")
+texture = ExtResource("1_mgw1v")
 expand_mode = 1
 stretch_mode = 6
 
@@ -37,3 +39,10 @@ position = Vector2(200, 146)
 sprite_frames = SubResource("SpriteFrames_h6c2s")
 frame = 1
 frame_progress = 0.042256944
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1822383573]
+
+[node name="UI" parent="HUD" unique_id=1540289603 instance=ExtResource("5_k6ffg")]
+
+[node name="DialogeDrawer" parent="HUD" unique_id=2011257600 instance=ExtResource("6_q0iqh")]
+script = ExtResource("7_tshry")

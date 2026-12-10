@@ -1,7 +1,13 @@
 extends Node
 var evidencelog: Dictionary = {}
 var evidenceinventory = EvidenceInventory.new()#new inventory
-	
+signal evidence_presented(evidence_id: String)
+signal present_mode_changed(enabled: bool)
+
+var present_mode: bool = false:
+	set(value):
+		present_mode = value
+		present_mode_changed.emit(value)
 
 func _ready() -> void:
 	register_items()
