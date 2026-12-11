@@ -1984,6 +1984,24 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7eu7v"]
 size = Vector2(20, 125)
 
+[sub_resource type="Gradient" id="Gradient_o6ith"]
+offsets = PackedFloat32Array(0.2740964, 0.67469877)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_r8ixm"]
+gradient = SubResource("Gradient_o6ith")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_qjn33"]
+offsets = PackedFloat32Array(0.060240965, 0.7198795)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_o2sac"]
+gradient = SubResource("Gradient_qjn33")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
 [node name="MainMorgue" type="Node2D" unique_id=855188080]
 script = ExtResource("1_2d5gy")
 morgue_music = ExtResource("2_o6ith")
@@ -2107,6 +2125,62 @@ script = ExtResource("8_gp11j")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DoorToMartOffice" unique_id=1390861198]
 position = Vector2(490, 101.5)
 shape = SubResource("RectangleShape2D_7eu7v")
+
+[node name="Black_edge_top" type="ColorRect" parent="." unique_id=944449780]
+offset_left = -114.0
+offset_top = -24.0
+offset_right = 506.0
+offset_bottom = 31.0
+color = Color(0, 0, 0, 1)
+
+[node name="Black_edge_right" type="ColorRect" parent="." unique_id=2129559170]
+offset_left = -147.0
+offset_top = 22.0
+offset_right = -94.0
+offset_bottom = 177.0
+color = Color(0, 0, 0, 1)
+
+[node name="Black_edge_left" type="ColorRect" parent="." unique_id=1236746814]
+offset_left = 490.0
+offset_top = 27.0
+offset_right = 545.0
+offset_bottom = 182.0
+color = Color(0, 0, 0, 1)
+
+[node name="Black_edge_bottom" type="ColorRect" parent="." unique_id=1936424666]
+offset_left = -101.0
+offset_top = 172.0
+offset_right = 519.0
+offset_bottom = 235.0
+color = Color(0, 0, 0, 1)
+
+[node name="Ceiling light" type="PointLight2D" parent="." unique_id=365789384]
+position = Vector2(253, 54)
+color = Color(0.88, 0.88, 0.88, 1)
+energy = 1.3
+texture = SubResource("GradientTexture2D_r8ixm")
+
+[node name="Ceiling light2" type="PointLight2D" parent="." unique_id=1405416214]
+position = Vector2(142, 53)
+color = Color(0.88, 0.88, 0.88, 1)
+energy = 1.3
+texture = SubResource("GradientTexture2D_r8ixm")
+
+[node name="Ceiling light3" type="PointLight2D" parent="." unique_id=2139917086]
+position = Vector2(4, 53)
+color = Color(0.88, 0.88, 0.88, 1)
+energy = 1.3
+texture = SubResource("GradientTexture2D_r8ixm")
+
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1099443966]
+color = Color(0.5176471, 0.64705884, 0.7490196, 0.9137255)
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=1491946777]
+position = Vector2(388, 123)
+color = Color(0.8367553, 0.8367553, 0.8367551, 1)
+energy = 1.9
+texture = SubResource("GradientTexture2D_o2sac")
+texture_scale = 1.47
 
 [connection signal="body_entered" from="DoorToOfficeFromMainMorgue" to="DoorToOfficeFromMainMorgue" method="_on_body_entered"]
 [connection signal="body_exited" from="DoorToOfficeFromMainMorgue" to="DoorToOfficeFromMainMorgue" method="_on_body_exited"]

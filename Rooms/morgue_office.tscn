@@ -90,14 +90,14 @@ region_enabled = true
 region_rect = Rect2(252, 263, 54, 13)
 
 [node name="PlayerCamera" type="Camera2D" parent="." unique_id=928017994]
-position = Vector2(0, -26)
+position = Vector2(39, -1)
 limit_left = 3
 limit_top = 5
 limit_right = 320
 limit_bottom = 113
 
 [node name="Player" parent="." unique_id=1836776631 instance=ExtResource("1_hshn5")]
-position = Vector2(0, -26)
+position = Vector2(39, -1)
 
 [node name="CameraRemote" type="RemoteTransform2D" parent="Player" unique_id=1329793773]
 remote_path = NodePath("../../PlayerCamera")
@@ -127,6 +127,34 @@ shape = SubResource("RectangleShape2D_78qyl")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="RightWall" unique_id=1343470251]
 position = Vector2(322, 57)
 shape = SubResource("RectangleShape2D_08lcq")
+
+[node name="Left_black_edge" type="ColorRect" parent="." unique_id=228768692]
+offset_left = -53.0
+offset_top = -66.0
+offset_right = 3.0
+offset_bottom = 186.0
+color = Color(0, 0, 0, 1)
+
+[node name="Right_black_edge" type="ColorRect" parent="." unique_id=950472816]
+offset_left = 320.0
+offset_top = -54.0
+offset_right = 373.0
+offset_bottom = 170.0
+color = Color(0, 0, 0, 1)
+
+[node name="Bottom_black_edge" type="ColorRect" parent="." unique_id=1763572861]
+offset_left = 2.0
+offset_top = 113.0
+offset_right = 361.0
+offset_bottom = 189.0
+color = Color(0, 0, 0, 1)
+
+[node name="Top_black_edge" type="ColorRect" parent="." unique_id=1650522970]
+offset_left = 2.0
+offset_top = -64.0
+offset_right = 361.0
+offset_bottom = 5.0
+color = Color(0, 0, 0, 1)
 
 [connection signal="body_entered" from="LeftMorgueOfficeDoor" to="LeftMorgueOfficeDoor" method="_on_body_entered"]
 [connection signal="body_exited" from="LeftMorgueOfficeDoor" to="LeftMorgueOfficeDoor" method="_on_body_exited"]
