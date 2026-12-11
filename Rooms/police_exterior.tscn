@@ -7,6 +7,10 @@
 [ext_resource type="PackedScene" uid="uid://ckopckojylijj" path="res://player.tscn" id="5_8ko04"]
 [ext_resource type="Script" uid="uid://dxy18it7jm185" path="res://Rooms/police_exterior_door_hitbox.gd" id="6_8ko04"]
 [ext_resource type="PackedScene" uid="uid://bki124eqmpcqg" path="res://ui.tscn" id="7_xrtr7"]
+[ext_resource type="Texture2D" uid="uid://cnci7nmiyosn2" path="res://detective_car_1x1-Sheet.png" id="8_fnm42"]
+[ext_resource type="Script" uid="uid://bmc2kpbe2aqw5" path="res://Rooms/webmobile_button.gd" id="9_rf61f"]
+[ext_resource type="Script" uid="uid://u7qs88dvhdh4" path="res://Rooms/webmobile_ui.gd" id="10_xqg4x"]
+[ext_resource type="Texture2D" uid="uid://mymh2m6tojuq" path="res://Item_Sprites/A_open_map.png" id="11_qg87f"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ydf2m"]
 texture = ExtResource("1_sc7kv")
@@ -169,6 +173,18 @@ size = Vector2(20, 226)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_08lcq"]
 size = Vector2(58.5, 78)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_78qyl"]
+atlas = ExtResource("8_fnm42")
+region = Rect2(8, 8, 120, 45)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7eu7v"]
+atlas = ExtResource("8_fnm42")
+region = Rect2(148, 8, 120, 45)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_08lcq"]
+atlas = ExtResource("11_qg87f")
+region = Rect2(36, 7, 142, 135)
+
 [node name="PoliceExterior" type="Node2D" unique_id=1552389098]
 script = ExtResource("1_ydf2m")
 
@@ -198,7 +214,7 @@ limit_bottom = 225
 remote_path = NodePath("../../PlayerCamera")
 
 [node name="SpawnPoint" type="Marker2D" parent="." unique_id=2144966644]
-position = Vector2(100, 178)
+position = Vector2(200, 178)
 
 [node name="LeftInvisibleWall" type="StaticBody2D" parent="." unique_id=575883968]
 
@@ -223,5 +239,80 @@ shape = SubResource("RectangleShape2D_08lcq")
 
 [node name="UI" parent="UICanvasLayer" unique_id=1540289603 instance=ExtResource("7_xrtr7")]
 
+[node name="WebmobileButton" type="TextureButton" parent="UICanvasLayer" unique_id=620856816 node_paths=PackedStringArray("fast_travel_screen")]
+offset_left = 12.0
+offset_top = 159.0
+offset_right = 132.0
+offset_bottom = 204.0
+texture_normal = SubResource("AtlasTexture_78qyl")
+texture_hover = SubResource("AtlasTexture_7eu7v")
+script = ExtResource("9_rf61f")
+fast_travel_screen = NodePath("../WebmobileUI")
+
+[node name="WebmobileUI" type="MarginContainer" parent="UICanvasLayer" unique_id=409351603 node_paths=PackedStringArray("fast_travel_screen")]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -60.0
+offset_top = -75.0
+offset_right = 60.0
+offset_bottom = 75.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+script = ExtResource("10_xqg4x")
+fast_travel_screen = NodePath(".")
+
+[node name="NinePatchRect" type="TextureRect" parent="UICanvasLayer/WebmobileUI" unique_id=2025118553]
+custom_minimum_size = Vector2(120, 150)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = SubResource("AtlasTexture_08lcq")
+
+[node name="WebmobileUIToggleContainer" type="VBoxContainer" parent="UICanvasLayer/WebmobileUI" unique_id=335346986]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+
+[node name="WebmobileUIToggleMarginContainer" type="MarginContainer" parent="UICanvasLayer/WebmobileUI/WebmobileUIToggleContainer" unique_id=1658437231]
+layout_mode = 2
+theme_override_constants/margin_top = -25
+theme_override_constants/margin_right = -25
+
+[node name="WebmobileUIToggle" type="Button" parent="UICanvasLayer/WebmobileUI/WebmobileUIToggleContainer/WebmobileUIToggleMarginContainer" unique_id=728875813]
+custom_minimum_size = Vector2(25, 25)
+layout_mode = 2
+theme_override_font_sizes/font_size = 5
+text = "Close"
+
+[node name="WebmobilePlacesMarginContainer" type="MarginContainer" parent="UICanvasLayer/WebmobileUI" unique_id=1864022117]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 28
+
+[node name="WebmobilePlacesContainer" type="VBoxContainer" parent="UICanvasLayer/WebmobileUI/WebmobilePlacesMarginContainer" unique_id=252024448]
+layout_mode = 2
+
+[node name="Morgue" type="Button" parent="UICanvasLayer/WebmobileUI/WebmobilePlacesMarginContainer/WebmobilePlacesContainer" unique_id=225456852]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_font_sizes/font_size = 4
+text = "Morgue"
+
+[node name="Laboratory" type="Button" parent="UICanvasLayer/WebmobileUI/WebmobilePlacesMarginContainer/WebmobilePlacesContainer" unique_id=92459590]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_font_sizes/font_size = 4
+text = "Laboratory"
+
 [connection signal="body_entered" from="PoliceExteriorDoorHitbox" to="PoliceExteriorDoorHitbox" method="_on_body_entered"]
 [connection signal="body_exited" from="PoliceExteriorDoorHitbox" to="PoliceExteriorDoorHitbox" method="_on_body_exited"]
+[connection signal="pressed" from="UICanvasLayer/WebmobileButton" to="UICanvasLayer/WebmobileButton" method="_on_pressed"]
+[connection signal="pressed" from="UICanvasLayer/WebmobileUI/WebmobileUIToggleContainer/WebmobileUIToggleMarginContainer/WebmobileUIToggle" to="UICanvasLayer/WebmobileUI" method="_on_webmobile_ui_toggle_pressed"]
+[connection signal="pressed" from="UICanvasLayer/WebmobileUI/WebmobilePlacesMarginContainer/WebmobilePlacesContainer/Morgue" to="UICanvasLayer/WebmobileUI" method="_on_morgue_pressed"]
+[connection signal="pressed" from="UICanvasLayer/WebmobileUI/WebmobilePlacesMarginContainer/WebmobilePlacesContainer/Laboratory" to="UICanvasLayer/WebmobileUI" method="_on_laboratory_pressed"]

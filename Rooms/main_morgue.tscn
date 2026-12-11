@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://d4da8ml3i72dr" path="res://Assets/NEW_evidence (1).png" id="4_qjn33"]
 [ext_resource type="Texture2D" uid="uid://cvhs46tv8rvp2" path="res://NPC_Sprites/day1_fly.png" id="5_4sxtg"]
 [ext_resource type="Script" uid="uid://brpxjfr6adlk2" path="res://Rooms/door_to_office_from_main_morgue.gd" id="5_kxdhl"]
+[ext_resource type="Script" uid="uid://clw0ggi2v0ikw" path="res://Rooms/InteractibleE.gd" id="5_phxx0"]
 [ext_resource type="Script" uid="uid://bev601kmigas3" path="res://Rooms/fly_collision_box.gd" id="6_v1ivr"]
 [ext_resource type="Script" uid="uid://c36rqkpwrsvy8" path="res://Rooms/door_to_mart_office.gd" id="8_gp11j"]
 
@@ -2049,7 +2050,7 @@ vframes = 2
 [node name="BodyEvidenceCollisionBox" type="Area2D" parent="AutopsyBed/NewEvidence(1)" unique_id=1998416563]
 position = Vector2(39.65, -148.31)
 scale = Vector2(0.66, 0.29)
-script = ExtResource("6_v1ivr")
+script = ExtResource("5_phxx0")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AutopsyBed/NewEvidence(1)/BodyEvidenceCollisionBox" unique_id=1992377988]
 position = Vector2(0.5, 0)
@@ -2080,7 +2081,7 @@ frame = 55
 
 [node name="BodyEvidenceCollisionBox" type="Area2D" parent="MedicalTray/NewEvidence(2)" unique_id=1733892030]
 position = Vector2(405, 132)
-script = ExtResource("6_v1ivr")
+script = ExtResource("5_phxx0")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="MedicalTray/NewEvidence(2)/BodyEvidenceCollisionBox" unique_id=1172000151]
 position = Vector2(-358.99997, -275)
@@ -2159,7 +2160,7 @@ frame = 22
 
 [node name="BodyEvidenceCollisionBox" type="Area2D" parent="DoorToMartOffice/NewEvidence(3)" unique_id=1385228959]
 position = Vector2(410, 132)
-script = ExtResource("6_v1ivr")
+script = ExtResource("5_phxx0")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DoorToMartOffice/NewEvidence(3)/BodyEvidenceCollisionBox" unique_id=1015041946]
 position = Vector2(-355.19, -270.785)

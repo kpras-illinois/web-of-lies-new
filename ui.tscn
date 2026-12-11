@@ -1,15 +1,76 @@
 [gd_scene format=3 uid="uid://bki124eqmpcqg"]
 
-[ext_resource type="Texture2D" uid="uid://bxvsvx5n8sclf" path="res://Testing_Rooms/WEB_office.png" id="1_fyqef"]
 [ext_resource type="Script" uid="uid://b035uemsji6qt" path="res://popup_menu_manager.gd" id="1_m6e0p"]
+[ext_resource type="Texture2D" uid="uid://ds5u6u4li0504" path="res://Item_Sprites/A_detective_briefcase.png" id="2_n5ude"]
 [ext_resource type="FontFile" uid="uid://drlsqde5oind3" path="res://Text_Fonts/Comic Sans MS.ttf" id="3_27fn8"]
+[ext_resource type="Texture2D" uid="uid://b5co74yfa35ry" path="res://Item_Sprites/A_Detective_map.png" id="3_y4yjw"]
 [ext_resource type="Texture2D" uid="uid://d0jilta7hrhn" path="res://Room_Backgrounds/OLD_pz_Final_Police_Station_Corridor_Sheet.png" id="4_nltto"]
+[ext_resource type="Texture2D" uid="uid://c3o5420tb5qjq" path="res://Item_Sprites/A_evidence.png" id="4_waa4j"]
+[ext_resource type="Texture2D" uid="uid://c5x13oc1ohrbb" path="res://Item_Sprites/A_settings.png" id="5_ok7cu"]
+[ext_resource type="Texture2D" uid="uid://mymh2m6tojuq" path="res://Item_Sprites/A_open_map.png" id="6_ok7cu"]
+[ext_resource type="Texture2D" uid="uid://coxa0tmv7afkj" path="res://Item_Sprites/A_close_button.png" id="9_ok7cu"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_irxef"]
+atlas = ExtResource("2_n5ude")
+region = Rect2(29, 51, 319, 159)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_78qyl"]
+atlas = ExtResource("3_y4yjw")
+region = Rect2(16, 19, 55, 135)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_08lcq"]
+atlas = ExtResource("3_y4yjw")
+region = Rect2(102, 17, 57, 139)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7eu7v"]
+atlas = ExtResource("3_y4yjw")
+region = Rect2(102, 17, 57, 139)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vb620"]
+atlas = ExtResource("4_waa4j")
+region = Rect2(7, 22, 142, 141)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xtgrk"]
+atlas = ExtResource("4_waa4j")
+region = Rect2(168, 20, 146, 145)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dby35"]
+atlas = ExtResource("4_waa4j")
+region = Rect2(168, 20, 146, 145)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_17n01"]
+atlas = ExtResource("5_ok7cu")
+region = Rect2(14, 11, 61, 126)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6oulf"]
+atlas = ExtResource("5_ok7cu")
+region = Rect2(99, 10, 65, 129)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c7e4f"]
+atlas = ExtResource("5_ok7cu")
+region = Rect2(99, 10, 65, 129)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jsqru"]
+atlas = ExtResource("6_ok7cu")
+region = Rect2(36, 7, 142, 135)
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_27fn8"]
 load_path = "res://.godot/imported/evidence_popup.png-8f658ab0592de8d407e1f04bea62bfa6.ctex"
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_nltto"]
 load_path = "res://.godot/imported/WEB_office.png-31c19a6ab1cbb84028a6e36790050daa.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wjfbu"]
+atlas = ExtResource("9_ok7cu")
+region = Rect2(7, 9, 11, 11)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ilj4x"]
+atlas = ExtResource("9_ok7cu")
+region = Rect2(30, 7, 15, 15)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5k61q"]
+atlas = ExtResource("9_ok7cu")
+region = Rect2(30, 7, 15, 15)
 
 [node name="UI" type="Control" unique_id=1540289603]
 layout_mode = 3
@@ -19,7 +80,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="PopupMenu" type="MarginContainer" parent="." unique_id=1306787920 node_paths=PackedStringArray("menu_screen", "open_menu_screen", "fast_travel_screen", "evidence_screen", "settings_menu", "mute_button", "evidence_page_0", "page0texture", "page0text")]
+[node name="PopupMenu" type="MarginContainer" parent="." unique_id=1306787920 node_paths=PackedStringArray("menu_screen", "open_menu_screen", "fast_travel_screen", "evidence_screen", "settings_menu", "mute_button", "toggle_menu", "evidence_page_0", "page0texture", "page0text")]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -35,6 +96,7 @@ fast_travel_screen = NodePath("FastTravelContainer")
 evidence_screen = NodePath("EvidenceMenuAndButtonsContainer")
 settings_menu = NodePath("SettingsMenuContainer")
 mute_button = NodePath("SettingsMenuContainer/SettingsMenu/SettingsAndToggle/NinePatchRect/MarginContainer/VBoxContainer/HBoxContainer/MuteButton")
+toggle_menu = NodePath("../ToggleMenuButton")
 evidence_page_0 = NodePath("EvidenceMenuAndButtonsContainer/EvidenceMenuContainer/EvidencePage0")
 page0texture = NodePath("EvidenceMenuAndButtonsContainer/EvidenceMenuContainer/EvidencePage0/Evidence0texture")
 page0text = NodePath("EvidenceMenuAndButtonsContainer/EvidenceMenuContainer/EvidencePage0/Label")
@@ -50,75 +112,85 @@ theme_override_constants/separation = 25
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
+theme_override_constants/margin_left = 0
 
 [node name="MenuAndToggle" type="VBoxContainer" parent="PopupMenu/BaseMenuContainer/BaseMenuScreen" unique_id=313847287]
 layout_mode = 2
 theme_override_constants/separation = 5
 
-[node name="ToggleMenuButton" type="Button" parent="PopupMenu/BaseMenuContainer/BaseMenuScreen/MenuAndToggle" unique_id=2074574057]
-custom_minimum_size = Vector2(40, 8)
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-theme_override_font_sizes/font_size = 4
-text = "Close Menu"
-
-[node name="NinePatchRect" type="NinePatchRect" parent="PopupMenu/BaseMenuContainer/BaseMenuScreen/MenuAndToggle" unique_id=24089346]
+[node name="TextureRect" type="TextureRect" parent="PopupMenu/BaseMenuContainer/BaseMenuScreen/MenuAndToggle" unique_id=1403079725]
 custom_minimum_size = Vector2(225, 105)
 layout_mode = 2
-texture = ExtResource("1_fyqef")
-region_rect = Rect2(910, 270, 184, 96)
-patch_margin_left = 8
-patch_margin_top = 8
-patch_margin_right = 8
-patch_margin_bottom = 8
+texture = SubResource("AtlasTexture_irxef")
 
-[node name="ButtonMargins" type="MarginContainer" parent="PopupMenu/BaseMenuContainer/BaseMenuScreen/MenuAndToggle/NinePatchRect" unique_id=1058994837]
+[node name="ButtonMargins" type="MarginContainer" parent="PopupMenu/BaseMenuContainer/BaseMenuScreen/MenuAndToggle/TextureRect" unique_id=1058994837]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/margin_left = 10
+theme_override_constants/margin_left = 8
 theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 10
 
-[node name="ButtonContainer" type="VBoxContainer" parent="PopupMenu/BaseMenuContainer/BaseMenuScreen/MenuAndToggle/NinePatchRect/ButtonMargins" unique_id=1389108537]
+[node name="ButtonContainer" type="VBoxContainer" parent="PopupMenu/BaseMenuContainer/BaseMenuScreen/MenuAndToggle/TextureRect/ButtonMargins" unique_id=1508459962]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
+theme_override_constants/separation = 11
 
-[node name="TopButtonContainer" type="HBoxContainer" parent="PopupMenu/BaseMenuContainer/BaseMenuScreen/MenuAndToggle/NinePatchRect/ButtonMargins/ButtonContainer" unique_id=1184074153]
+[node name="Control" type="Control" parent="PopupMenu/BaseMenuContainer/BaseMenuScreen/MenuAndToggle/TextureRect/ButtonMargins/ButtonContainer" unique_id=1739043652]
+layout_mode = 2
+
+[node name="TopButtonContainer" type="HBoxContainer" parent="PopupMenu/BaseMenuContainer/BaseMenuScreen/MenuAndToggle/TextureRect/ButtonMargins/ButtonContainer" unique_id=1202487821]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
+theme_override_constants/separation = 26
+
+[node name="TravelToToggleButton" type="TextureButton" parent="PopupMenu/BaseMenuContainer/BaseMenuScreen/MenuAndToggle/TextureRect/ButtonMargins/ButtonContainer/TopButtonContainer" unique_id=1941890263]
+custom_minimum_size = Vector2(25, 25)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_normal = SubResource("AtlasTexture_78qyl")
+texture_pressed = SubResource("AtlasTexture_08lcq")
+texture_hover = SubResource("AtlasTexture_7eu7v")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PopupMenu/BaseMenuContainer/BaseMenuScreen/MenuAndToggle/TextureRect/ButtonMargins/ButtonContainer/TopButtonContainer" unique_id=1423485686]
+layout_mode = 2
+
+[node name="EvidenceSheetToggleButton" type="TextureButton" parent="PopupMenu/BaseMenuContainer/BaseMenuScreen/MenuAndToggle/TextureRect/ButtonMargins/ButtonContainer/TopButtonContainer/VBoxContainer" unique_id=798379704]
+custom_minimum_size = Vector2(25, 25)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_normal = SubResource("AtlasTexture_vb620")
+texture_pressed = SubResource("AtlasTexture_xtgrk")
+texture_hover = SubResource("AtlasTexture_dby35")
+
+[node name="Control" type="Control" parent="PopupMenu/BaseMenuContainer/BaseMenuScreen/MenuAndToggle/TextureRect/ButtonMargins/ButtonContainer/TopButtonContainer/VBoxContainer" unique_id=2065973650]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="PopupMenu/BaseMenuContainer/BaseMenuScreen/MenuAndToggle/TextureRect/ButtonMargins/ButtonContainer/TopButtonContainer" unique_id=1604810068]
+layout_mode = 2
+theme_override_constants/margin_left = -5
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="PopupMenu/BaseMenuContainer/BaseMenuScreen/MenuAndToggle/TextureRect/ButtonMargins/ButtonContainer/TopButtonContainer/MarginContainer" unique_id=1880417971]
+layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="TravelToToggleButton" type="Button" parent="PopupMenu/BaseMenuContainer/BaseMenuScreen/MenuAndToggle/NinePatchRect/ButtonMargins/ButtonContainer/TopButtonContainer" unique_id=1234245923]
-custom_minimum_size = Vector2(25, 25)
+[node name="Control" type="Control" parent="PopupMenu/BaseMenuContainer/BaseMenuScreen/MenuAndToggle/TextureRect/ButtonMargins/ButtonContainer/TopButtonContainer/MarginContainer/VBoxContainer2" unique_id=1900660694]
 layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-theme_override_font_sizes/font_size = 4
-text = "Fast
-Travel"
 
-[node name="EvidenceSheetToggleButton" type="Button" parent="PopupMenu/BaseMenuContainer/BaseMenuScreen/MenuAndToggle/NinePatchRect/ButtonMargins/ButtonContainer/TopButtonContainer" unique_id=758070594]
+[node name="SettingsToggleButton" type="TextureButton" parent="PopupMenu/BaseMenuContainer/BaseMenuScreen/MenuAndToggle/TextureRect/ButtonMargins/ButtonContainer/TopButtonContainer/MarginContainer/VBoxContainer2" unique_id=726469132]
 custom_minimum_size = Vector2(25, 25)
 layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-theme_override_font_sizes/font_size = 4
-text = "Evidence
-Menu"
-
-[node name="SettingsToggleButton" type="Button" parent="PopupMenu/BaseMenuContainer/BaseMenuScreen/MenuAndToggle/NinePatchRect/ButtonMargins/ButtonContainer/TopButtonContainer" unique_id=178474175]
-custom_minimum_size = Vector2(25, 25)
-layout_mode = 2
-theme_override_font_sizes/font_size = 4
-text = "Settings"
+texture_normal = SubResource("AtlasTexture_17n01")
+texture_pressed = SubResource("AtlasTexture_6oulf")
+texture_hover = SubResource("AtlasTexture_c7e4f")
 
 [node name="BaseMenuSeperator" type="Control" parent="PopupMenu/BaseMenuContainer" unique_id=1773759916]
 layout_mode = 2
@@ -146,38 +218,12 @@ layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 
-[node name="NinePatchRect" type="NinePatchRect" parent="PopupMenu/FastTravelContainer" unique_id=1486498909]
+[node name="NinePatchRect" type="TextureRect" parent="PopupMenu/FastTravelContainer" unique_id=1926182503]
 custom_minimum_size = Vector2(120, 150)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-texture = ExtResource("1_fyqef")
-region_rect = Rect2(1255, 431, 94, 46)
-patch_margin_left = 8
-patch_margin_top = 8
-patch_margin_right = 8
-patch_margin_bottom = 8
-
-[node name="TravelToTitleSpacingContainer" type="VBoxContainer" parent="PopupMenu/FastTravelContainer" unique_id=1700541613]
-layout_mode = 2
-size_flags_vertical = 0
-
-[node name="TravelToTitleSpacing" type="Control" parent="PopupMenu/FastTravelContainer/TravelToTitleSpacingContainer" unique_id=302797329]
-layout_mode = 2
-
-[node name="TravelToTitleContainer" type="HBoxContainer" parent="PopupMenu/FastTravelContainer/TravelToTitleSpacingContainer" unique_id=1085780809]
-layout_mode = 2
-size_flags_vertical = 0
-theme_override_constants/separation = 40
-
-[node name="TravelToSpacing" type="Control" parent="PopupMenu/FastTravelContainer/TravelToTitleSpacingContainer/TravelToTitleContainer" unique_id=2013368069]
-layout_mode = 2
-
-[node name="TravelToDisplay" type="Label" parent="PopupMenu/FastTravelContainer/TravelToTitleSpacingContainer/TravelToTitleContainer" unique_id=426270312]
-layout_mode = 2
-theme_override_fonts/font = ExtResource("3_27fn8")
-theme_override_font_sizes/font_size = 10
-text = "Travel to:"
+texture = SubResource("AtlasTexture_jsqru")
 
 [node name="TravelToToggleButtonContainer" type="VBoxContainer" parent="PopupMenu/FastTravelContainer" unique_id=1548737891]
 layout_mode = 2
@@ -200,7 +246,7 @@ text = "Close"
 [node name="TravelToPlacesMarginContainer" type="MarginContainer" parent="PopupMenu/FastTravelContainer" unique_id=1358148346]
 layout_mode = 2
 theme_override_constants/margin_left = 8
-theme_override_constants/margin_top = 20
+theme_override_constants/margin_top = 27
 
 [node name="TravelToPlacesContainer" type="VBoxContainer" parent="PopupMenu/FastTravelContainer/TravelToPlacesMarginContainer" unique_id=975404049]
 layout_mode = 2
@@ -234,7 +280,6 @@ theme_override_font_sizes/font_size = 4
 text = "Laboratory"
 
 [node name="EvidenceMenuAndButtonsContainer" type="HBoxContainer" parent="PopupMenu" unique_id=283235307]
-visible = false
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
@@ -328,6 +373,11 @@ theme_override_font_sizes/font_size = 5
 text = "Right
 Button"
 
+[node name="Present" type="Button" parent="PopupMenu/EvidenceMenuAndButtonsContainer" unique_id=1758883172]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "Present"
+
 [node name="SettingsMenuContainer" type="VBoxContainer" parent="PopupMenu" unique_id=1223493754]
 visible = false
 layout_mode = 2
@@ -388,10 +438,22 @@ Music"
 [node name="SettingsMenuSeperator" type="Control" parent="PopupMenu/SettingsMenuContainer" unique_id=1152439167]
 layout_mode = 2
 
-[connection signal="pressed" from="PopupMenu/BaseMenuContainer/BaseMenuScreen/MenuAndToggle/ToggleMenuButton" to="PopupMenu" method="_on_toggle_menu_button_pressed"]
-[connection signal="pressed" from="PopupMenu/BaseMenuContainer/BaseMenuScreen/MenuAndToggle/NinePatchRect/ButtonMargins/ButtonContainer/TopButtonContainer/TravelToToggleButton" to="PopupMenu" method="_on_travel_to_toggle_button_pressed"]
-[connection signal="pressed" from="PopupMenu/BaseMenuContainer/BaseMenuScreen/MenuAndToggle/NinePatchRect/ButtonMargins/ButtonContainer/TopButtonContainer/EvidenceSheetToggleButton" to="PopupMenu" method="_on_evidence_sheet_toggle_button_pressed"]
-[connection signal="pressed" from="PopupMenu/BaseMenuContainer/BaseMenuScreen/MenuAndToggle/NinePatchRect/ButtonMargins/ButtonContainer/TopButtonContainer/SettingsToggleButton" to="PopupMenu" method="_on_settings_toggle_button_pressed"]
+[node name="ToggleMenuButton" type="TextureButton" parent="." unique_id=724672031]
+visible = false
+layout_mode = 0
+offset_left = 345.0
+offset_top = 53.0
+offset_right = 356.0
+offset_bottom = 64.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_normal = SubResource("AtlasTexture_wjfbu")
+texture_pressed = SubResource("AtlasTexture_ilj4x")
+texture_hover = SubResource("AtlasTexture_5k61q")
+
+[connection signal="pressed" from="PopupMenu/BaseMenuContainer/BaseMenuScreen/MenuAndToggle/TextureRect/ButtonMargins/ButtonContainer/TopButtonContainer/TravelToToggleButton" to="PopupMenu" method="_on_travel_to_toggle_button_pressed"]
+[connection signal="pressed" from="PopupMenu/BaseMenuContainer/BaseMenuScreen/MenuAndToggle/TextureRect/ButtonMargins/ButtonContainer/TopButtonContainer/VBoxContainer/EvidenceSheetToggleButton" to="PopupMenu" method="_on_evidence_sheet_toggle_button_pressed"]
+[connection signal="pressed" from="PopupMenu/BaseMenuContainer/BaseMenuScreen/MenuAndToggle/TextureRect/ButtonMargins/ButtonContainer/TopButtonContainer/MarginContainer/VBoxContainer2/SettingsToggleButton" to="PopupMenu" method="_on_settings_toggle_button_pressed"]
 [connection signal="pressed" from="PopupMenu/BaseMenuButtonContainer/ToggleMenuButton" to="PopupMenu" method="_on_toggle_menu_button_pressed"]
 [connection signal="pressed" from="PopupMenu/FastTravelContainer/TravelToToggleButtonContainer/TravelToToggleButtonMarginContainer/TravelToToggleButton" to="PopupMenu" method="_on_travel_to_toggle_button_pressed"]
 [connection signal="pressed" from="PopupMenu/FastTravelContainer/TravelToPlacesMarginContainer/TravelToPlacesContainer/TravelToWebOffice" to="PopupMenu" method="_on_travel_to_web_office_pressed"]
@@ -403,3 +465,4 @@ layout_mode = 2
 [connection signal="pressed" from="PopupMenu/EvidenceMenuAndButtonsContainer/EvidenceMenuRightButton" to="PopupMenu" method="_on_evidence_menu_right_button_pressed"]
 [connection signal="pressed" from="PopupMenu/SettingsMenuContainer/SettingsMenu/SettingsAndToggle/SettingsToggleButton" to="PopupMenu" method="_on_settings_toggle_button_pressed"]
 [connection signal="pressed" from="PopupMenu/SettingsMenuContainer/SettingsMenu/SettingsAndToggle/NinePatchRect/MarginContainer/VBoxContainer/HBoxContainer/MuteButton" to="PopupMenu" method="_on_mute_button_pressed"]
+[connection signal="pressed" from="ToggleMenuButton" to="PopupMenu" method="_on_toggle_menu_button_pressed"]
