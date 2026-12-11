@@ -3622,6 +3622,15 @@ size = Vector2(121.5, 226)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7eu7v"]
 size = Vector2(16, 118)
 
+[sub_resource type="Gradient" id="Gradient_05y1v"]
+offsets = PackedFloat32Array(0.23493975, 0.6686747)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_r8ixm"]
+gradient = SubResource("Gradient_05y1v")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
 [node name="MorgueReception" type="Node2D" unique_id=1943143684]
 script = ExtResource("1_xhwjl")
 morgue_music = ExtResource("2_05y1v")
@@ -3657,6 +3666,7 @@ remote_path = NodePath("../../PlayerCamera")
 [node name="UICanvasLayer" type="CanvasLayer" parent="." unique_id=1416423547]
 
 [node name="UI" parent="UICanvasLayer" unique_id=1540289603 instance=ExtResource("3_yxq8r")]
+visible = false
 
 [node name="MorgueReceptionLeftWallStaticBody" type="StaticBody2D" parent="." unique_id=1229610225]
 
@@ -3676,5 +3686,41 @@ position = Vector2(76, 177)
 
 [node name="MainSpawnPoint" type="Marker2D" parent="." unique_id=949632701]
 position = Vector2(360, 177)
+
+[node name="Black_edge_bottom" type="ColorRect" parent="." unique_id=923490997]
+offset_left = -24.0
+offset_top = 219.0
+offset_right = 421.0
+offset_bottom = 259.0
+color = Color(0, 0, 0, 1)
+
+[node name="Black_edge_top" type="ColorRect" parent="." unique_id=860893267]
+offset_left = -21.0
+offset_top = -34.0
+offset_right = 424.0
+offset_bottom = 6.0
+color = Color(0, 0, 0, 1)
+
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=160783355]
+color = Color(0.6, 0.6, 0.6, 1)
+
+[node name="Lamp1" type="PointLight2D" parent="." unique_id=1340229796]
+position = Vector2(220, 127)
+color = Color(0.6, 1, 0.9666666, 1)
+energy = 1.75
+texture = SubResource("GradientTexture2D_r8ixm")
+
+[node name="Lamp2" type="PointLight2D" parent="." unique_id=1673003475]
+position = Vector2(181, 156)
+color = Color(0.6, 1, 0.9666666, 1)
+energy = 1.75
+texture = SubResource("GradientTexture2D_r8ixm")
+
+[node name="Lamp3" type="PointLight2D" parent="." unique_id=173120447]
+position = Vector2(200, 83)
+color = Color(0.6, 1, 0.9666666, 1)
+energy = 1.75
+texture = SubResource("GradientTexture2D_r8ixm")
+texture_scale = 2.0
 
 [connection signal="body_entered" from="TransitionToMainMorgue" to="TransitionToMainMorgue" method="_on_body_entered"]

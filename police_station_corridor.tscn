@@ -2174,6 +2174,23 @@ position = Vector2(460, 146)
 [node name="ExteriorSpawnPoint" type="Marker2D" parent="." unique_id=37758118]
 position = Vector2(184, 146)
 
+[node name="Black_edge_top" type="ColorRect" parent="." unique_id=1838332808]
+offset_left = -102.0
+offset_top = -11.0
+offset_right = 521.0
+offset_bottom = 42.0
+color = Color(0, 0, 0, 1)
+
+[node name="Black_edge_bottom" type="ColorRect" parent="." unique_id=965878035]
+offset_left = -103.0
+offset_top = 178.0
+offset_right = 528.0
+offset_bottom = 231.0
+color = Color(0, 0, 0, 1)
+
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=833280581]
+color = Color(1, 0.97400004, 0.87, 1)
+
 [connection signal="body_entered" from="DoorToOffice" to="DoorToOffice" method="_on_body_entered"]
 [connection signal="body_exited" from="DoorToOffice" to="DoorToOffice" method="_on_body_exited"]
 [connection signal="body_entered" from="DoorToExterior" to="DoorToExterior" method="_on_body_entered"]
